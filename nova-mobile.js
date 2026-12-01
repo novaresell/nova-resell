@@ -484,6 +484,7 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
     return out.filter((f) => f.itemId && f.userId);
   }
   function viewFav() {
+    if (!st.sess) return main.append(h("div", { className: "card" }, h("b", { textContent: "Connecte d'abord ton compte Nova" }), h("div", { className: "muted", textContent: "Sans ça, Nova ne sait pas qui ton PC a déjà contacté (risque de doublon) ni quel message et quelle remise tu utilises." }), h("div", { style: "height:10px" }), h("button", { className: "btn", textContent: "⚙️ Aller aux réglages", onclick: () => { cur = "set"; draw(); } })));
     const list = h("div"), out = logBox(), sel = new Map();
     const goBtn = h("button", { className: "btn", textContent: "Envoyer à la sélection", disabled: true });
     main.append(h("div", { className: "muted", textContent: "Les personnes qui ont mis un de tes articles en favori et que Nova n'a pas encore contactées. Message + offre selon tes réglages Nova." }), h("div", { style: "height:8px" }), list, h("div", { className: "bar" }, goBtn), out);
