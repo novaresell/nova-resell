@@ -43,7 +43,20 @@
     if (wait > 0) await sleep(wait);
     lastCall = Date.now();
   }
+  // Protection anti-robot (aussi stricte que sur le PC) :
+  // - au 1er captcha ou « trop de demandes », plus AUCUNE demande pendant 30 min (mémorisé même si la page est rechargée)
+  // - 150 actions par jour maximum depuis le téléphone
+  const LSm = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const HALT = (why, min = 30) => { LSm.set("nova_m_halt", String(Date.now() + min * 6e4)); return new Error("NOVA_HALT " + why); };
+  const dayKey = () => "nova_m_w_" + new Date().toDateString();
   async function V(path, { method = "GET", json, form, headers = {} } = {}, retried) {
+    const haltUntil = Number(LSm.get("nova_m_halt") || 0);
+    if (Date.now() < haltUntil) throw new Error(`NOVA_HALT Vinted a demandé une pause : reprise vers ${new Date(haltUntil).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`);
+    if (method !== "GET") {
+      const n = Number(LSm.get(dayKey()) || 0);
+      if (n >= 150) throw new Error("NOVA_HALT Plafond du jour atteint (150 actions depuis le téléphone) : reprise demain, pour rester discret.");
+      LSm.set(dayKey(), String(n + 1));
+    }
     await pace(method !== "GET");
     const url = path.startsWith("http") ? path : "/api/v2" + path;
     const hd = { accept: "application/json", "x-anon-id": anon(), ...headers };
@@ -58,7 +71,9 @@
       await fetch("/web/api/auth/refresh", { method: "POST", credentials: "include", headers: { "x-csrf-token": await getCsrf(true), "x-anon-id": anon() } }).catch(() => {});
       return V(path, { method, json, form, headers }, 1);
     }
-    if (r.status === 403 && /captcha-delivery|datadome/i.test(txt)) throw new Error("Vinted demande une vérification anti-robot : fais-la sur la page, puis réessaie.");
+    if (r.status === 403 && /captcha-delivery|datadome/i.test(txt)) throw HALT("Vinted demande une vérification anti-robot : fais-la sur la page, Nova reprend dans 30 min.");
+    if (r.status === 429 || /trop de (demandes|messages)|too many|rate.?limit|réessa(ie|yez) plus tard/i.test((data?.message || "") + " " + txt.slice(0, 300)))
+      throw HALT("Vinted limite les envois : Nova fait une pause de 30 min.");
     if (!r.ok) {
       const msg = data?.message || data?.errors?.map?.((e) => e.value || e.full_message).join(" ; ") || "";
       throw new Error(`Vinted [${r.status}] ${msg}`.trim());
@@ -256,7 +271,7 @@
       recheck ? h("button", { className: "btn", textContent: "🔄 Revérifier mon accès", onclick: async () => { try { await access(true); } catch {} draw(); } })
               : h("button", { className: "btn", textContent: "⚙️ Aller aux réglages", onclick: () => { cur = "set"; draw(); } })));
   }
-  const say = (box, t, cls) => { box.append(h("div", { className: cls || "", textContent: t })); box.scrollIntoView?.({ block: "end" }); };
+  const say = (box, t, cls) => { box.append(h("div", { className: cls || "", textContent: String(t).replace(/NOVA_HALT /g, "⏸ ") })); box.scrollIntoView?.({ block: "end" }); };
   let busy = false;
   window.addEventListener("beforeunload", (e) => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -450,6 +465,7 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
       if (busy || !sel.size) return;
       busy = true; goBtn.disabled = true;
       const k = Number(pct.value) || 0;
+      let nDone = 0;
       for (const id of [...sel]) {
         try {
           const it = (await V(`/item_upload/items/${id}`)).item;
@@ -478,7 +494,8 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
           say(out, gone ? `✅ Republiée${k ? " à " + eur(price) : ""}` : "⚠️ Nouvelle annonce en ligne, mais l'ancienne n'a pas pu être supprimée : supprime-la à la main.", gone ? "ok" : "err");
           pcLog({ kind: "repost", title: "Annonce republiée depuis le téléphone", detail: `${it.title} · ${eur(price)}${gone ? "" : " (ancienne à supprimer)"}` });
           sel.delete(id);
-        } catch (e) { say(out, "❌ " + e.message, "err"); }
+        } catch (e) { if (/^NOVA_HALT/.test(e.message)) { say(out, "⏸ " + e.message.slice(10), "err"); break; } say(out, "❌ " + e.message, "err"); }
+        if (++nDone % 5 === 0 && sel.size) { say(out, "☕ Petite pause pour rester discret…"); await sleep(2e4 + Math.random() * 2e4); }
       }
       busy = false; say(out, "Terminé.");
     };
@@ -534,6 +551,7 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
       if (busy || !sel.size) return;
       busy = true; goBtn.disabled = true;
       const u = await me(), sent = [];
+      let nDone = 0;
       for (const [f, { it, m }] of [...sel]) {
         try {
           const c = (await V("/conversations", { method: "POST", json: { initiator: "seller_enters_notification", item_id: f.itemId, opposite_user_id: f.userId } })).conversation;
@@ -545,7 +563,8 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
           if (m.offer && c.transaction?.id) { try { await V(`/transactions/${c.transaction.id}/offers`, { method: "POST", json: { offer: { price: Number(m.offer).toFixed(2), currency: "EUR" } } }); off = true; } catch {} }
           say(out, `✅ @${f.pseudo} : message${off ? " + offre " + eur(m.offer) : ""}`, "ok");
           sent.push(`${f.itemId}-${f.userId}`); sel.delete(f);
-        } catch (e) { say(out, `❌ @${f.pseudo} : ${e.message}`, "err"); }
+        } catch (e) { if (/^NOVA_HALT/.test(e.message)) { say(out, "⏸ " + e.message.slice(10), "err"); break; } say(out, `❌ @${f.pseudo} : ${e.message}`, "err"); }
+        if (++nDone % 5 === 0 && sel.size) { say(out, "☕ Petite pause pour rester discret…"); await sleep(2e4 + Math.random() * 2e4); }
       }
       if (sent.length && st.sess) {
         await addContacted(sent);
@@ -561,6 +580,6 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
     shown = !shown;
     if (shown) { document.body.append(root); draw(); } else if (!busy || confirm("Nova travaille encore : fermer quand même ?")) root.remove(); else shown = true;
   }
-  window.__novaM = { toggle };
+  window.__novaM = { toggle, _V: V }; // _V : utilisé par les tests (protection anti-robot)
   toggle();
 })();
