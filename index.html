@@ -492,7 +492,30 @@ body{background:var(--bg)!important}
 
   // ---------- Écran de connexion ----------
   function showLogin() { $('#login').hidden = false; document.querySelector('.app').hidden = true; document.querySelector('.tabs').hidden = true; }
-  function showApp() { if (!state) { const c = store.get('nova_state_cache'); if (c?.state && navigator.onLine === false) state = { ...c.state, offlineAt: c.at }; } $('#login').hidden = true; document.querySelector('.app').hidden = false; document.querySelector('.tabs').hidden = false; render(); poll(); }
+  // 1.29 : QR de l'étiquette SKU scanné avec l'appareil photo -> l'appli s'ouvre sur #sku=J8 : fiche de l'article
+  let bootHash = location.hash; // mémorisé tout de suite : la connexion peut effacer l'adresse au démarrage
+  async function skuFromHash() {
+    const m = String(location.hash || bootHash || '').match(/sku=([A-Za-z0-9]+)/); bootHash = ''; if (!m || !session) return;
+    const k = decodeURIComponent(m[1]).toUpperCase();
+    history.replaceState(null, '', location.pathname + location.search);
+    document.querySelector('.skum')?.remove();
+    const ov = h('div', { className: 'prepm skum', role: 'dialog', ariaLabel: 'Article ' + k });
+    const x = h('button', { className: 'prepm-x', textContent: '✕', ariaLabel: 'Fermer' }); x.addEventListener('click', () => ov.remove());
+    ov.append(h('div', { className: 'prepm-top' }, h('b', { textContent: 'Article scanné' }), x), h('div', { className: 'prepm-card' }, h('div', { className: 'sub', textContent: 'Chargement du stock…' })));
+    document.body.append(ov);
+    let st = null; try { st = await loadStock(); } catch (e) { st = stockCache; }
+    const r = st?.rows?.[k];
+    const ok = h('button', { className: 'btn primary', textContent: 'Fermer' }); ok.addEventListener('click', () => ov.remove());
+    ov.querySelector('.prepm-card').replaceChildren(...(r ? [
+      h('div', { className: 'prepm-place' + (r.place ? '' : ' none') }, ico('pin', r.place ? 34 : 22), h('span', { textContent: r.place || 'emplacement non noté' })),
+      h('div', { className: 'prepm-sku', textContent: k }),
+      h('div', { className: 'prepm-t', textContent: r.title || 'Sans titre' }),
+      h('div', { className: 'sub', textContent: [r.sold != null ? `Vendu ${euro(r.sold)}${r.soldAt ? ' le ' + new Date(r.soldAt).toLocaleDateString('fr-FR') : ''}` : (r.listed ? 'En ligne sur Vinted' : 'En stock, pas encore en ligne'), r.cost != null ? `achat ${euro(r.cost)}` : '', r.lot || ''].filter(Boolean).join(' · ') }),
+      ok,
+    ] : [h('div', { className: 'prepm-sku', textContent: k }), h('div', { className: 'sub', textContent: 'Ce SKU n’est pas dans ton tableau de stock.' }), ok]));
+  }
+  window.addEventListener('hashchange', () => skuFromHash().catch(() => {}));
+  function showApp() { setTimeout(() => skuFromHash().catch(() => {}), 300); if (!state) { const c = store.get('nova_state_cache'); if (c?.state && navigator.onLine === false) state = { ...c.state, offlineAt: c.at }; } $('#login').hidden = true; document.querySelector('.app').hidden = false; document.querySelector('.tabs').hidden = false; render(); poll(); }
   // modes : in (connexion) · up (création) · forgot (e-mail de réinitialisation) · reset (nouveau mot de passe)
   function setMode(m) {
     mode = m;
