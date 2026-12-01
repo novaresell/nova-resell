@@ -244,7 +244,7 @@ body { background: var(--bg) !important; color: var(--text); font-family: Inter,
 .est-p { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .est-p > div { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: var(--soft); } .est-p span { font-size: 12px; color: var(--muted); } .est-p b { font-size: 20px; } .est-p .buy b { color: #22C55E; }
 .sub.ok { color: #22C55E; } .sub.mid { color: #F59E0B; } .sub.bad { color: #F87171; }
 button.li.conv { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.conv-open { display: grid; gap: 6px; } .card.reply textarea { width: 100%; box-sizing: border-box; } .chip { border: 1px solid var(--line); background: var(--soft); color: inherit; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 13px; }
+.conv-open { display: grid; gap: 6px; } .card.reply textarea { width: 100%; box-sizing: border-box; } .chip { min-height: 40px; border: 1px solid var(--line); background: var(--soft); color: inherit; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 13px; }
 .alert.off { background: linear-gradient(135deg, #475569, #334155); }
 .lot-c { margin: -4px 0 0; } .card.est.inlot { border-color: #22C55E; } .card.lot { border-color: #22C55E; position: sticky; top: 8px; z-index: 5; }
 .day-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .day-t { display: grid; gap: 2px; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: inherit; font: inherit; } .day-t b { font-size: 20px; } .day-t span { font-size: 12px; color: var(--muted); } .day-t.warn b { color: #F59E0B; }
@@ -272,10 +272,10 @@ button.li.conv { width: 100%; text-align: left; font: inherit; color: inherit; b
 .thm { margin-left: 6px; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); display: grid; place-items: center; font-size: 15px; flex: none; }
 
 .seg { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin: 4px 0 12px; overflow-x: auto; }
-.seg-b { flex: 1; border: 0; background: none; color: var(--muted); padding: 8px 10px; border-radius: 9px; font: 600 12.5px var(--body); white-space: nowrap; }
+.seg-b { flex: 1; min-height: 40px; border: 0; background: none; color: var(--muted); padding: 8px 10px; border-radius: 9px; font: 600 12.5px var(--body); white-space: nowrap; }
 .seg-b.on { background: var(--surface-2); color: var(--text); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 99px; padding: 6px 11px; font: 600 12.5px var(--body); }
+.chip { min-height: 40px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 99px; padding: 6px 11px; font: 600 12.5px var(--body); }
 .chip.on { border-color: var(--cyan); color: var(--cyan); }
 a.li { text-decoration: none; color: inherit; }
 .li.conv.unread .t { font-weight: 800; }
@@ -301,7 +301,7 @@ button:active { transform: translateY(1px); }
 .card.diag { padding: 12px 14px; display: grid; gap: 10px; }
 .card.diag.bad { border-color: var(--err) !important; }
 .card.diag.warn { border-color: #F59E0B !important; }
-.diag-h { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.diag-h { all: unset; cursor: pointer; min-height: 40px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .diag-h b { font-size: 15px; }
 .diag-i { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
 .diag-i .btn { justify-self: start; }
@@ -2265,20 +2265,18 @@ Réponds UNIQUEMENT en JSON :
   function excelCard() {
     const b = h('button', { className: 'btn primary', type: 'button', textContent: '📊 Exporter en Excel' });
     b.addEventListener('click', () => exportExcelPhone(b));
-    return h('div', { className: 'card' }, h('b', { textContent: '📊 Bilan Excel' }), h('span', { className: 'sub', textContent: 'Un fichier avec le bilan par mois, tes ventes, ton stock, tes dépenses et l’URSSAF. Ton PC en enregistre aussi un tout seul chaque début de mois (Téléchargements → Nova Resell, avec Nova 1.27.8).' }), b);
+    return h('div', { className: 'card' }, h('b', { textContent: '📊 Bilan Excel' }), h('span', { className: 'sub', textContent: 'Un fichier avec le bilan par mois, tes ventes, ton stock, tes dépenses et l’URSSAF. Ton PC en enregistre aussi un tout seul chaque début de mois (Téléchargements → Nova Resell).' }), b);
   }
   function viewVentes(v) {
+    // l'essentiel d'abord (colis à récupérer, à préparer, à expédier) ; les outils (gestion, Excel, stock) en bas
     const cc = colisCard(); if (cc) v.append(cc);
-    v.append(gestChatCard());
-    v.append(excelCard());
-    v.append(stockCard());
     const list = state?.sales || [], rets = state?.returns || [], transit = state?.transit || [];
     const st = state?.stats;
     if (st && st.today) {
       const ms = st.months || []; const max = Math.max(1, ...ms.map((m) => Math.max(m.profit || 0, st.hasExcel ? 0 : m.ca || 0)));
       v.append(h('div', { className: 'card stats' },
         h('div', { className: 'kp' },
-          h('div', {}, h('b', { textContent: euro(st.today.ca) }), h('span', { textContent: `aujourd’hui · ${st.today.n} vente${st.today.n > 1 ? 's' : ''}` })),
+          h('div', {}, h('b', { textContent: euro(st.today.ca) }), h('span', { textContent: `aujourd’hui · ${st.today.n ?? st.today.sales ?? 0} vente${(st.today.n ?? st.today.sales ?? 0) > 1 ? 's' : ''}` })),
           h('div', {}, h('b', { textContent: euro(st.month) }), h('span', { textContent: `ce mois · ${st.monthN || 0} vente${(st.monthN || 0) > 1 ? 's' : ''}` })),
           st.hasExcel ? h('div', {}, h('b', { className: 'pos', textContent: euro(st.monthProfit || 0) }), h('span', { textContent: 'bénéfice du mois' })) : null,
           st.wallet != null ? h('div', {}, h('b', { textContent: euro(st.wallet) }), h('span', { textContent: 'portefeuille en cours' })) : null),
@@ -2331,6 +2329,7 @@ Réponds UNIQUEMENT en JSON :
         h('div', { className: 't', textContent: o.title }), h('div', { className: 's' }, skuChips(o), ' ' + euro(o.price)),
         h('div', { className: 's eta', textContent: o.deliveredAt ? `✅ Livré le ${new Date(o.deliveredAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}${o.closeAt ? ' · clôture le ' + new Date(o.closeAt).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : ''}` : o.eta ? '📅 Livraison estimée : ' + etaText(o.eta) : '🚚 ' + (o.step || 'Expédié') }))))));
     }
+    v.append(h('h2', { textContent: '🧰 Outils' }), gestChatCard(), excelCard(), stockCard());
     if (state?.stats) v.append(h('div', { className: 'card' }, h('div', { className: 'sub', textContent: `${state.stats.online} annonces en ligne · ${state.stats.drafts} brouillons` }), state.updatedAt ? h('div', { className: 'sub', textContent: 'Mis à jour ' + ago(state.updatedAt) }) : null));
   }
 
