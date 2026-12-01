@@ -1854,6 +1854,9 @@ Réponds UNIQUEMENT en JSON :
     const url = URL.createObjectURL(file);
     if (!window.open(url, '_blank')) location.href = url;
   }
+  // tri par emplacement (A1, A2, A10, B1…), les colis sans emplacement à la fin : un seul passage dans le stock
+  const placeKey = (o) => { const m = String(o.place || '').toUpperCase().match(/^([A-Z]+)\s*(\d*)/); return m ? [0, m[1], Number(m[2] || 0)] : [1, '', 0]; };
+  const byPlace = (a, b) => { const x = placeKey(a), y = placeKey(b); return x[0] - y[0] || x[1].localeCompare(y[1]) || x[2] - y[2]; };
   // 1.28.17 : mode préparation plein écran : un colis à la fois, photo + SKU + emplacement en très gros
   function prepMode(list, allLabel) {
     document.querySelector('.prepm')?.remove();
@@ -1861,7 +1864,7 @@ Réponds UNIQUEMENT en JSON :
     const close = () => { ov.remove(); render(); };
     const paint = (skip = new Set()) => {
       const prep = store.get('nova_prep') || {};
-      const todo = list.filter((o) => !prep[o.tid] && !skip.has(o.tid));
+      const todo = list.filter((o) => !prep[o.tid] && !skip.has(o.tid)).sort(byPlace);
       const done = list.filter((o) => prep[o.tid]).length;
       const x = h('button', { className: 'prepm-x', textContent: '✕', ariaLabel: 'Fermer' }); x.addEventListener('click', close);
       const top = h('div', { className: 'prepm-top' }, h('b', { textContent: `${done}/${list.length} emballé${done > 1 ? 's' : ''}` }), x);
@@ -2302,7 +2305,7 @@ Réponds UNIQUEMENT en JSON :
       const prep = store.get('nova_prep') || {}; const nPrep = list.filter((o) => prep[o.tid]).length;
       const goPrep = h('button', { className: 'btn small primary', textContent: nPrep < list.length ? '▶ Un par un' : 'Revoir' }); goPrep.addEventListener('click', () => prepMode(list, state?.labelsAll || (list.length === 1 ? list[0].label : null)));
       v.append(h('div', { className: 'card prep' }, h('div', { className: 'row' }, h('b', { textContent: `Préparation : ${nPrep}/${list.length} colis prêts` }), h('span', { className: 'grow' }), goPrep), h('div', { className: 'goal-bar' }, h('i', { style: `width:${list.length ? Math.round(nPrep / list.length * 100) : 0}%` })),
-        ...[...list].sort((a, b) => Number(!!prep[a.tid]) - Number(!!prep[b.tid])).map((o) => { const cb = h('input', { type: 'checkbox', checked: !!prep[o.tid] }); cb.addEventListener('change', () => { const p2 = store.get('nova_prep') || {}; if (cb.checked) p2[o.tid] = Date.now(); else delete p2[o.tid]; store.set('nova_prep', p2); render(); });
+        ...[...list].sort((a, b) => Number(!!prep[a.tid]) - Number(!!prep[b.tid]) || byPlace(a, b)).map((o) => { const cb = h('input', { type: 'checkbox', checked: !!prep[o.tid] }); cb.addEventListener('change', () => { const p2 = store.get('nova_prep') || {}; if (cb.checked) p2[o.tid] = Date.now(); else delete p2[o.tid]; store.set('nova_prep', p2); render(); });
           return h('label', { className: 'prep-row' + (prep[o.tid] ? ' done' : '') }, cb, h('span', { className: 'grow' }, h('b', { textContent: (o.skus || []).join(' + ') || o.title.slice(0, 30) }), h('small', { textContent: (o.place ? 'Rangé : ' + o.place + ' · ' : '') + o.title })), o.days >= 2 ? h('span', { className: 'pill err', textContent: o.days + ' j' }) : null); })));
       v.append(h('div', { className: 'list' }, list.map((o) => h('div', { className: 'li' }, thumb(o.photo),
         h('div', { className: 'meta' }, h('div', { className: 't', textContent: o.title }), h('div', { className: 's' }, skuChips(o), ' ' + euro(o.price), o.days >= 2 ? h('span', { className: 'pill err', textContent: ` vendu il y a ${o.days} j` }) : null), o.label ? null : h('div', { className: 's', textContent: 'Bordereau en préparation sur le PC…' })),
