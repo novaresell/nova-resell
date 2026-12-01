@@ -7,7 +7,7 @@
   }
   if (window.__novaM) return window.__novaM.toggle();
 
-  const VER = "m1.0";
+  const VER = "m1.1";
   const SB = { url: "https://btbohxtqruyudzxbgwvt.supabase.co", key: "sb_publishable_VHJLxRBOdQoLWDkRK-ecIg_8RsPcusj" };
   const LS = "novaMobile";
   const st = (() => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } })();
@@ -110,6 +110,22 @@
       keys.forEach((k) => list.add(k));
       b.favContacted = [...list].slice(-2000);
       await sb(`/storage/v1/object/photos/${st.sess.uid}/_backup/nova-settings.json`, { method: "POST", headers: { "content-type": "application/json", "x-upsert": "true" }, body: JSON.stringify(b) });
+    } catch {}
+  }
+
+  async function access(force) {
+    if (!force && st.acc && Date.now() - st.acc.at < 6 * 36e5) return st.acc;
+    const r = await sb("/rest/v1/rpc/nova_access", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    const a = await r.json();
+    const ok = !!a?.active && !(a.plan === "trial" && a.trial_ends && Date.parse(a.trial_ends) < Date.now());
+    st.acc = { ok, plan: a?.plan || "", at: Date.now() }; save();
+    return st.acc;
+  }
+  // ce qui est fait sur le téléphone est envoyé au PC : journal, tableau (« en ligne »), favoris contactés
+  async function pcLog(payload) {
+    try {
+      await sb("/rest/v1/actions", { method: "POST", headers: { "content-type": "application/json", prefer: "return=minimal" },
+        body: JSON.stringify({ key: "phone-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: "phoneLog", payload, status: "new" }) });
     } catch {}
   }
 
@@ -227,9 +243,19 @@
   const draw = () => {
     nav.replaceChildren(...tabs.map(([k, t]) => h("button", { className: cur === k ? "on" : "", textContent: t, onclick: () => { cur = k; draw(); } })));
     main.replaceChildren();
+    if (cur !== "set") {
+      if (!st.sess) return gate("Connecte d'abord ton compte Nova", "Le mode téléphone est réservé aux membres Nova : connecte-toi dans Réglages.");
+      if (st.acc && !st.acc.ok) return gate("Accès Nova inactif", "Ton accès Nova n'est pas actif. Active-le depuis l'extension sur ton PC (code d'accès ou abonnement), puis reviens.", true);
+      if (!st.acc) { main.append(h("div", { className: "muted", textContent: "Vérification de ton accès Nova…" })); return access().then(draw).catch((e) => gate("Accès Nova", "❌ " + e.message)); }
+    }
     ({ ia: viewIA, rep: viewRep, fav: viewFav, set: viewSet })[cur]();
   };
   const logBox = () => h("div", { className: "log" });
+  function gate(t, txt, recheck) {
+    main.append(h("div", { className: "card" }, h("b", { textContent: t }), h("div", { className: "muted", textContent: txt }), h("div", { style: "height:10px" }),
+      recheck ? h("button", { className: "btn", textContent: "🔄 Revérifier mon accès", onclick: async () => { try { await access(true); } catch {} draw(); } })
+              : h("button", { className: "btn", textContent: "⚙️ Aller aux réglages", onclick: () => { cur = "set"; draw(); } })));
+  }
   const say = (box, t, cls) => { box.append(h("div", { className: cls || "", textContent: t })); box.scrollIntoView?.({ block: "end" }); };
   let busy = false;
   window.addEventListener("beforeunload", (e) => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
@@ -247,9 +273,9 @@
         h("label", { textContent: "E-mail" }), em, h("label", { textContent: "Mot de passe" }), pw,
         h("div", { style: "height:10px" }),
         h("button", { className: "btn", textContent: st.sess ? "Changer de compte" : "Se connecter", onclick: async () => {
-          try { await novaLogin(em.value.trim(), pw.value); say(out, "✅ Connecté", "ok"); setTimeout(draw, 600); } catch (e) { say(out, "❌ " + e.message, "err"); }
+          try { await novaLogin(em.value.trim(), pw.value); const a = await access(true).catch(() => ({ ok: false })); say(out, a.ok ? "✅ Connecté · accès Nova actif" : "✅ Connecté, mais ton accès Nova n'est pas actif", a.ok ? "ok" : "err"); setTimeout(() => cur === "set" && draw(), 900); } catch (e) { say(out, "❌ " + e.message, "err"); }
         } }),
-        st.sess && h("button", { className: "btn ghost", style: "margin-top:8px", textContent: "Se déconnecter", onclick: () => { st.sess = null; save(); draw(); } })),
+        st.sess && h("button", { className: "btn ghost", style: "margin-top:8px", textContent: "Se déconnecter", onclick: () => { st.sess = null; st.acc = null; save(); draw(); } })),
       h("div", { className: "card" },
         h("b", { textContent: "Clé API Claude (pour l'annonce IA)" }),
         h("div", { className: "muted", textContent: "La même que dans Nova sur ton PC (console.anthropic.com → API Keys). Elle reste uniquement sur ce téléphone." }),
@@ -366,6 +392,7 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
           const id = r.item?.id ?? r.draft?.id ?? r.id;
           if (!id) throw new Error("Vinted n'a pas confirmé l'annonce");
           say(out2, mode === "draft" ? `✅ Brouillon créé (${t})` : `✅ Annonce en ligne : ${t}`, "ok");
+          pcLog({ kind: mode === "draft" ? "draft" : "publish", title: (mode === "draft" ? "Brouillon créé depuis le téléphone" : "Annonce publiée depuis le téléphone"), detail: `${t} · ${eur(item.price)}`, sku: mode === "draft" ? "" : sku.value, itemTitle: t });
           files = []; thumbs.replaceChildren();
         } catch (e) { say(out2, "❌ " + e.message + (/400/.test(e.message) ? " — choisis taille/état puis réessaie, ou crée un brouillon." : ""), "err"); }
         finally { busy = false; }
@@ -449,6 +476,7 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
             if (gone) break;
           }
           say(out, gone ? `✅ Republiée${k ? " à " + eur(price) : ""}` : "⚠️ Nouvelle annonce en ligne, mais l'ancienne n'a pas pu être supprimée : supprime-la à la main.", gone ? "ok" : "err");
+          pcLog({ kind: "repost", title: "Annonce republiée depuis le téléphone", detail: `${it.title} · ${eur(price)}${gone ? "" : " (ancienne à supprimer)"}` });
           sel.delete(id);
         } catch (e) { say(out, "❌ " + e.message, "err"); }
       }
@@ -484,7 +512,6 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
     return out.filter((f) => f.itemId && f.userId);
   }
   function viewFav() {
-    if (!st.sess) return main.append(h("div", { className: "card" }, h("b", { textContent: "Connecte d'abord ton compte Nova" }), h("div", { className: "muted", textContent: "Sans ça, Nova ne sait pas qui ton PC a déjà contacté (risque de doublon) ni quel message et quelle remise tu utilises." }), h("div", { style: "height:10px" }), h("button", { className: "btn", textContent: "⚙️ Aller aux réglages", onclick: () => { cur = "set"; draw(); } })));
     const list = h("div"), out = logBox(), sel = new Map();
     const goBtn = h("button", { className: "btn", textContent: "Envoyer à la sélection", disabled: true });
     main.append(h("div", { className: "muted", textContent: "Les personnes qui ont mis un de tes articles en favori et que Nova n'a pas encore contactées. Message + offre selon tes réglages Nova." }), h("div", { style: "height:8px" }), list, h("div", { className: "bar" }, goBtn), out);
@@ -520,7 +547,10 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
           sent.push(`${f.itemId}-${f.userId}`); sel.delete(f);
         } catch (e) { say(out, `❌ @${f.pseudo} : ${e.message}`, "err"); }
       }
-      if (sent.length && st.sess) await addContacted(sent);
+      if (sent.length && st.sess) {
+        await addContacted(sent);
+        pcLog({ kind: "fav", title: `${sent.length} message${sent.length > 1 ? "s" : ""} aux favoris depuis le téléphone`, detail: "", contacted: sent });
+      }
       busy = false; say(out, "Terminé.");
     };
   }
