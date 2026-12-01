@@ -244,7 +244,7 @@ body { background: var(--bg) !important; color: var(--text); font-family: Inter,
 .est-p { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .est-p > div { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: var(--soft); } .est-p span { font-size: 12px; color: var(--muted); } .est-p b { font-size: 20px; } .est-p .buy b { color: #22C55E; }
 .sub.ok { color: #22C55E; } .sub.mid { color: #F59E0B; } .sub.bad { color: #F87171; }
 button.li.conv { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.conv-open { display: grid; gap: 6px; } .card.reply textarea { width: 100%; box-sizing: border-box; } .chip { border: 1px solid var(--line); background: var(--soft); color: inherit; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 13px; }
+.conv-open { display: grid; gap: 6px; } .card.reply textarea { width: 100%; box-sizing: border-box; } .chip { min-height: 40px; border: 1px solid var(--line); background: var(--soft); color: inherit; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 13px; }
 .alert.off { background: linear-gradient(135deg, #475569, #334155); }
 .lot-c { margin: -4px 0 0; } .card.est.inlot { border-color: #22C55E; } .card.lot { border-color: #22C55E; position: sticky; top: 8px; z-index: 5; }
 .day-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .day-t { display: grid; gap: 2px; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: inherit; font: inherit; } .day-t b { font-size: 20px; } .day-t span { font-size: 12px; color: var(--muted); } .day-t.warn b { color: #F59E0B; }
@@ -255,6 +255,16 @@ button.li.conv { width: 100%; text-align: left; font: inherit; color: inherit; b
 .goal-bar { height: 10px; border-radius: 99px; background: var(--soft); overflow: hidden; } .goal-bar i { display: block; height: 100%; background: var(--grad); border-radius: 99px; transition: width .4s; }
 .card.goal select.sku-in { width: 100%; }
 .wn-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-height: 55vh; overflow: auto; } .wn-list li { display: grid; gap: 2px; } .wn-list b { font-size: 14.5px; } .wn-list span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.prepm { position: fixed; inset: 0; z-index: 9999; background: var(--bg, #111); display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); gap: 12px; overflow: auto; }
+.prepm-top { display: flex; align-items: center; justify-content: space-between; font-size: 15px; } .prepm-x { background: none; border: 0; color: inherit; font-size: 22px; padding: 6px 10px; }
+.prepm-card { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.prepm-img { width: min(70vw, 300px); aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.ico-t { display: inline-flex; align-items: center; gap: 8px; } .ico-t .ico { flex: none; color: var(--accent, #6366f1); }
+.warnbox .ico-t .ico { color: #f59e0b; }
+.prepm-place { display: inline-flex; align-items: center; gap: 6px; } .prepm-place .ico { color: var(--accent, #6366f1); } .prepm-place.none { font-size: 18px !important; color: var(--muted); font-weight: 600 !important; }
+.prepm-place { font-size: 40px; font-weight: 800; letter-spacing: .5px; } .prepm-sku { font-size: 30px; font-weight: 800; color: var(--accent, #22d3ee); }
+.prepm-t { font-size: 16px; font-weight: 600; max-width: 32ch; } .prepm-big { font-size: 64px; }
+.prepm-act { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .prepm-act .btn { min-height: 56px; font-size: 16px; }
 .prep-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); } .prep-row input { width: 22px; height: 22px; flex: none; } .prep-row > span { display: grid; gap: 2px; min-width: 0; } .prep-row small { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .prep-row.done b { text-decoration: line-through; opacity: .6; }
 .au-st { color: #22C55E !important; } .au-rr { flex: none; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 16px; }
 .qr-desk { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 14px; margin: 6px 0 4px; } .qr-desk .qr { width: 96px; height: 96px; flex: none; background: #fff; border-radius: 8px; padding: 3px; } .qr-desk .qr svg { width: 100%; height: 100%; display: block; } .qr-desk b { display: block; } .qr-desk span { display: block; font-size: 12.5px; color: var(--muted); margin: 2px 0 4px; }
@@ -265,10 +275,10 @@ button.li.conv { width: 100%; text-align: left; font: inherit; color: inherit; b
 .thm { margin-left: 6px; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); display: grid; place-items: center; font-size: 15px; flex: none; }
 
 .seg { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin: 4px 0 12px; overflow-x: auto; }
-.seg-b { flex: 1; border: 0; background: none; color: var(--muted); padding: 8px 10px; border-radius: 9px; font: 600 12.5px var(--body); white-space: nowrap; }
+.seg-b { flex: 1; min-height: 40px; border: 0; background: none; color: var(--muted); padding: 8px 10px; border-radius: 9px; font: 600 12.5px var(--body); white-space: nowrap; }
 .seg-b.on { background: var(--surface-2); color: var(--text); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 99px; padding: 6px 11px; font: 600 12.5px var(--body); }
+.chip { min-height: 40px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 99px; padding: 6px 11px; font: 600 12.5px var(--body); }
 .chip.on { border-color: var(--cyan); color: var(--cyan); }
 a.li { text-decoration: none; color: inherit; }
 .li.conv.unread .t { font-weight: 800; }
@@ -294,7 +304,7 @@ button:active { transform: translateY(1px); }
 .card.diag { padding: 12px 14px; display: grid; gap: 10px; }
 .card.diag.bad { border-color: var(--err) !important; }
 .card.diag.warn { border-color: #F59E0B !important; }
-.diag-h { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.diag-h { all: unset; cursor: pointer; min-height: 40px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .diag-h b { font-size: 15px; }
 .diag-i { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
 .diag-i .btn { justify-self: start; }
@@ -406,7 +416,6 @@ body{background:var(--bg)!important}
       <span class="pc" id="pcStatus"><i></i><span id="pcText">PC…</span></span>
       <button class="thm" id="rlBtn" aria-label="Recharger" title="Recharger"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
       <button class="thm" id="setBtn" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-      <button class="thm" id="thmBtn" aria-label="Thème" title="Thème : auto / clair / bleu nuit">🌓</button>
     </div>
     <div class="kpis">
       <div class="kpi"><b id="kShip">–</b><span>À expédier</span></div>
@@ -483,7 +492,30 @@ body{background:var(--bg)!important}
 
   // ---------- Écran de connexion ----------
   function showLogin() { $('#login').hidden = false; document.querySelector('.app').hidden = true; document.querySelector('.tabs').hidden = true; }
-  function showApp() { if (!state) { const c = store.get('nova_state_cache'); if (c?.state && navigator.onLine === false) state = { ...c.state, offlineAt: c.at }; } $('#login').hidden = true; document.querySelector('.app').hidden = false; document.querySelector('.tabs').hidden = false; render(); poll(); }
+  // 1.29 : QR de l'étiquette SKU scanné avec l'appareil photo -> l'appli s'ouvre sur #sku=J8 : fiche de l'article
+  let bootHash = location.hash; // mémorisé tout de suite : la connexion peut effacer l'adresse au démarrage
+  async function skuFromHash() {
+    const m = String(location.hash || bootHash || '').match(/sku=([A-Za-z0-9]+)/); bootHash = ''; if (!m || !session) return;
+    const k = decodeURIComponent(m[1]).toUpperCase();
+    history.replaceState(null, '', location.pathname + location.search);
+    document.querySelector('.skum')?.remove();
+    const ov = h('div', { className: 'prepm skum', role: 'dialog', ariaLabel: 'Article ' + k });
+    const x = h('button', { className: 'prepm-x', textContent: '✕', ariaLabel: 'Fermer' }); x.addEventListener('click', () => ov.remove());
+    ov.append(h('div', { className: 'prepm-top' }, h('b', { textContent: 'Article scanné' }), x), h('div', { className: 'prepm-card' }, h('div', { className: 'sub', textContent: 'Chargement du stock…' })));
+    document.body.append(ov);
+    let st = null; try { st = await loadStock(); } catch (e) { st = stockCache; }
+    const r = st?.rows?.[k];
+    const ok = h('button', { className: 'btn primary', textContent: 'Fermer' }); ok.addEventListener('click', () => ov.remove());
+    ov.querySelector('.prepm-card').replaceChildren(...(r ? [
+      h('div', { className: 'prepm-place' + (r.place ? '' : ' none') }, ico('pin', r.place ? 34 : 22), h('span', { textContent: r.place || 'emplacement non noté' })),
+      h('div', { className: 'prepm-sku', textContent: k }),
+      h('div', { className: 'prepm-t', textContent: r.title || 'Sans titre' }),
+      h('div', { className: 'sub', textContent: [r.sold != null ? `Vendu ${euro(r.sold)}${r.soldAt ? ' le ' + new Date(r.soldAt).toLocaleDateString('fr-FR') : ''}` : (r.listed ? 'En ligne sur Vinted' : 'En stock, pas encore en ligne'), r.cost != null ? `achat ${euro(r.cost)}` : '', r.lot || ''].filter(Boolean).join(' · ') }),
+      ok,
+    ] : [h('div', { className: 'prepm-sku', textContent: k }), h('div', { className: 'sub', textContent: 'Ce SKU n’est pas dans ton tableau de stock.' }), ok]));
+  }
+  window.addEventListener('hashchange', () => skuFromHash().catch(() => {}));
+  function showApp() { setTimeout(() => skuFromHash().catch(() => {}), 300); if (!state) { const c = store.get('nova_state_cache'); if (c?.state && navigator.onLine === false) state = { ...c.state, offlineAt: c.at }; } $('#login').hidden = true; document.querySelector('.app').hidden = false; document.querySelector('.tabs').hidden = false; render(); poll(); }
   // modes : in (connexion) · up (création) · forgot (e-mail de réinitialisation) · reset (nouveau mot de passe)
   function setMode(m) {
     mode = m;
@@ -1184,6 +1216,13 @@ Réponds UNIQUEMENT en JSON :
   function viewSettings(v) {
     const back = h('button', { className: 'linkbtn', textContent: '← Retour' }); back.addEventListener('click', () => { tab = 'today'; render(); });
     v.append(h('div', { className: 'set-h' }, h('h2', { textContent: 'Réglages' }), back));
+    // apparence (avant : bouton 🌓 dans l'en-tête)
+    { let cur = 'auto'; try { cur = localStorage.getItem('novaPhoneTheme') || 'auto'; } catch {}
+      const seg = h('div', { className: 'seg' }, ...[['auto', '🌓 Auto'], ['light', '☀️ Clair'], ['dark', '🌙 Sombre']].map(([k, l]) => {
+        const b = h('button', { type: 'button', className: 'seg-b' + (cur === k ? ' on' : ''), textContent: l });
+        b.addEventListener('click', () => { try { localStorage.setItem('novaPhoneTheme', k); } catch {} k === 'auto' ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', k); render(); });
+        return b; }));
+      v.append(h('div', { className: 'card' }, h('b', { textContent: 'Apparence' }), seg)); }
     v.append(pushCard());
     const devs = state?.devices || [];
     if (devs.length) v.append(h('div', { className: 'card' }, h('b', { textContent: `Navigateurs reliés (${devs.length})` }),
@@ -1826,6 +1865,17 @@ Réponds UNIQUEMENT en JSON :
   }
   const RET_TYPE = { snad: 'Article non conforme', damaged: 'Article endommagé', not_received: 'Colis non reçu' };
   const thumb = (src) => src ? h('img', { src, alt: '', loading: 'lazy' }) : h('img', { alt: '' });
+  // 1.28.23 : icônes au trait (même style que la barre du bas et l'extension) à la place des emojis
+  const ICO = { box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+    pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', alert: '<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+    back: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    tools: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+    print: '<path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17"/><path d="M7 14h10v6.5H7z"/>' };
+  const ico = (n, sz = 18) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', sz); s.setAttribute('height', sz); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ico'); s.innerHTML = ICO[n] || ''; return s; };
+  const titled = (tag, n, text, props = {}) => h(tag, { className: 'ico-t', ...props }, ico(n, tag === 'h2' ? 20 : 18), h('span', { textContent: text }));
   const skuChips = (o) => [...(o.skus || []).map((s) => h('span', { className: 'sku', textContent: s })), o.place ? h('span', { className: 'sku', textContent: '📍 ' + o.place }) : null];
   // Bordereaux PDF préparés par le PC (avec le SKU) : ouverture → Partager → Imprimer (AirPrint) ou Enregistrer
   const pdfCache = {};
@@ -1846,6 +1896,45 @@ Réponds UNIQUEMENT en JSON :
     }
     const url = URL.createObjectURL(file);
     if (!window.open(url, '_blank')) location.href = url;
+  }
+  // tri par emplacement (A1, A2, A10, B1…), les colis sans emplacement à la fin : un seul passage dans le stock
+  const placeKey = (o) => { const m = String(o.place || '').toUpperCase().match(/^([A-Z]+)\s*(\d*)/); return m ? [0, m[1], Number(m[2] || 0)] : [1, '', 0]; };
+  const byPlace = (a, b) => { const x = placeKey(a), y = placeKey(b); return x[0] - y[0] || x[1].localeCompare(y[1]) || x[2] - y[2]; };
+  // 1.28.17 : mode préparation plein écran : un colis à la fois, photo + SKU + emplacement en très gros
+  function prepMode(list, allLabel) {
+    document.querySelector('.prepm')?.remove();
+    const ov = h('div', { className: 'prepm', role: 'dialog', ariaLabel: 'Préparer mes colis' });
+    const close = () => { ov.remove(); render(); };
+    const paint = (skip = new Set()) => {
+      const prep = store.get('nova_prep') || {};
+      const todo = list.filter((o) => !prep[o.tid] && !skip.has(o.tid)).sort(byPlace);
+      const done = list.filter((o) => prep[o.tid]).length;
+      const x = h('button', { className: 'prepm-x', textContent: '✕', ariaLabel: 'Fermer' }); x.addEventListener('click', close);
+      const top = h('div', { className: 'prepm-top' }, h('b', { textContent: `${done}/${list.length} emballé${done > 1 ? 's' : ''}` }), x);
+      if (!todo.length) {
+        const fin = h('button', { className: 'btn', textContent: 'Fermer' }); fin.addEventListener('click', close);
+        const left = list.length - done;
+        return ov.replaceChildren(top, h('div', { className: 'prepm-card' },
+          h('div', { className: 'prepm-big', textContent: left ? '⏭️' : '🎉' }),
+          h('b', { className: 'prepm-t', textContent: left ? `${left} colis passé${left > 1 ? 's' : ''}` : 'Tous les colis sont emballés' }),
+          h('p', { className: 'sub', textContent: left ? 'Ils restent dans la liste : reviens-y quand tu les as.' : 'Imprime les bordereaux, colle-les et dépose les colis en point relais. Vinted préviendra Nova au dépôt.' }),
+          allLabel && !left ? printBtn(allLabel, 'Bordereaux Nova.pdf', `🖨️ Imprimer ${list.length > 1 ? 'les ' + list.length + ' bordereaux' : 'le bordereau'}`, 'btn primary') : null, fin));
+      }
+      const o = todo[0];
+      const ok = h('button', { className: 'btn primary prepm-ok', textContent: '✓ Emballé' + (todo.length > 1 ? ' · suivant' : '') });
+      ok.addEventListener('click', () => { const p2 = store.get('nova_prep') || {}; p2[o.tid] = Date.now(); store.set('nova_prep', p2); try { navigator.vibrate?.(30); } catch {} paint(skip); });
+      const pass = h('button', { className: 'btn', textContent: 'Pas trouvé · passer' }); pass.addEventListener('click', () => { skip.add(o.tid); paint(skip); });
+      ov.replaceChildren(top, h('div', { className: 'prepm-card' },
+        o.photo ? h('img', { className: 'prepm-img', src: o.photo, alt: '' }) : null,
+        h('div', { className: 'prepm-place' + (o.place ? '' : ' none') }, ico('pin', o.place ? 34 : 22), h('span', { textContent: o.place || 'emplacement non noté' })),
+        h('div', { className: 'prepm-sku', textContent: (o.skus || []).join(' + ') || 'sans SKU' }),
+        h('div', { className: 'prepm-t', textContent: o.title }),
+        h('div', { className: 'sub', textContent: `${euro(o.price)}${o.days ? ` · vendu il y a ${o.days} j` : ''}` }),
+        o.label ? printBtn(o.label, `Bordereau ${(o.skus || []).join('+') || 'Vinted'}.pdf`, 'Son bordereau') : null),
+        h('div', { className: 'prepm-act' }, pass, ok));
+    };
+    paint();
+    document.body.append(ov);
   }
   const printBtn = (path, name, label, cls = 'btn small') => { const b = h('button', { className: cls, textContent: label }); b.addEventListener('click', () => openPdf(path, name)); return b; };
   // Mon stock : le même tableau que l'onglet Stock du PC (envoyé en direct par l'extension) + ajout / modification depuis le téléphone
@@ -1974,7 +2063,7 @@ Réponds UNIQUEMENT en JSON :
     };
     drawStock = draw;
     q.addEventListener('input', draw); sel.addEventListener('change', draw);
-    const d = h('details', { className: 'card stock-card' }, h('summary', {}, h('b', { textContent: '📦 Mon stock' }), ' ', head), h('div', { className: 'stock-tools' }, q, sel), h('div', { className: 'stock-tools' }, bAdd, bLot, bRe), lotsBox, h('p', { className: 'sub', textContent: 'Touche une ligne pour la modifier (prix, vente, rangement…).' }), box);
+    const d = h('details', { className: 'card stock-card' }, h('summary', {}, titled('b', 'box', 'Mon stock'), ' ', head), h('div', { className: 'stock-tools' }, q, sel), h('div', { className: 'stock-tools' }, bAdd, bLot, bRe), lotsBox, h('p', { className: 'sub', textContent: 'Touche une ligne pour la modifier (prix, vente, rangement…).' }), box);
     d.open = stockOpen;
     d.addEventListener('toggle', () => { stockOpen = d.open; });
     (stockCache && Date.now() - stockAt < 60000 ? Promise.resolve() : loadStock()).then(draw).catch((e) => { head.textContent = e.message; });
@@ -2104,7 +2193,7 @@ Réponds UNIQUEMENT en JSON :
     send.addEventListener('click', go); clr.addEventListener('click', () => { store.set('nova_gchat', []); draw(); });
     draw();
     const nx = g?.agent?.next;
-    return h('div', { className: 'card gchat' }, h('div', { className: 'set-h' }, h('b', { textContent: '🤖 Agent gestion' }), clr),
+    return h('div', { className: 'card gchat' }, h('div', { className: 'set-h' }, titled('b', 'bot', 'Agent gestion'), clr),
       h('span', { className: 'sub', textContent: nx ? `Prochaine déclaration URSSAF : ${nx.label}, ≈ ${euro(nx.due)} avant le ${new Date(nx.deadline).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}` : g?.agent ? `${g.agent.issues || 0} point(s) à vérifier · stock ${euro(g.agent.value?.v || 0)}` : 'Discute avec lui : dépenses, URSSAF, stock…' }),
       list, h('div', { className: 'gchat-in' }, inp, send));
   }
@@ -2222,31 +2311,14 @@ Réponds UNIQUEMENT en JSON :
   function excelCard() {
     const b = h('button', { className: 'btn primary', type: 'button', textContent: '📊 Exporter en Excel' });
     b.addEventListener('click', () => exportExcelPhone(b));
-    return h('div', { className: 'card' }, h('b', { textContent: '📊 Bilan Excel' }), h('span', { className: 'sub', textContent: 'Un fichier avec le bilan par mois, tes ventes, ton stock, tes dépenses et l’URSSAF. Ton PC en enregistre aussi un tout seul chaque début de mois (Téléchargements → Nova Resell, avec Nova 1.27.8).' }), b);
+    return h('div', { className: 'card' }, titled('b', 'chart', 'Bilan Excel'), h('span', { className: 'sub', textContent: 'Un fichier avec le bilan par mois, tes ventes, ton stock, tes dépenses et l’URSSAF. Ton PC en enregistre aussi un tout seul chaque début de mois (Téléchargements → Nova Resell).' }), b);
   }
   function viewVentes(v) {
+    // l'essentiel d'abord (colis à récupérer, à préparer, à expédier) ; les outils (gestion, Excel, stock) en bas
     const cc = colisCard(); if (cc) v.append(cc);
-    v.append(gestChatCard());
-    v.append(excelCard());
-    v.append(stockCard());
     const list = state?.sales || [], rets = state?.returns || [], transit = state?.transit || [];
     const st = state?.stats;
-    if (st && st.today) {
-      const ms = st.months || []; const max = Math.max(1, ...ms.map((m) => Math.max(m.profit || 0, st.hasExcel ? 0 : m.ca || 0)));
-      v.append(h('div', { className: 'card stats' },
-        h('div', { className: 'kp' },
-          h('div', {}, h('b', { textContent: euro(st.today.ca) }), h('span', { textContent: `aujourd’hui · ${st.today.n} vente${st.today.n > 1 ? 's' : ''}` })),
-          h('div', {}, h('b', { textContent: euro(st.month) }), h('span', { textContent: `ce mois · ${st.monthN || 0} vente${(st.monthN || 0) > 1 ? 's' : ''}` })),
-          st.hasExcel ? h('div', {}, h('b', { className: 'pos', textContent: euro(st.monthProfit || 0) }), h('span', { textContent: 'bénéfice du mois' })) : null,
-          st.wallet != null ? h('div', {}, h('b', { textContent: euro(st.wallet) }), h('span', { textContent: 'portefeuille en cours' })) : null),
-        ms.length ? h('div', { className: 'mbars' }, ms.map((m) => { const val = st.hasExcel ? m.profit : m.ca; return h('div', { className: 'mb' }, h('i', { style: `height:${Math.max(4, (Math.max(0, val) / max) * 100)}%` }), h('span', { textContent: m.label.replace('.', '') })); })) : null,
-        h('div', { className: 'sub', textContent: st.hasExcel ? `Barres : bénéfice des 6 derniers mois${st.monthKnown < st.monthN ? ` (prix d’achat connu pour ${st.monthKnown}/${st.monthN} ventes ce mois)` : ''}.` : 'Barres : chiffre d’affaires des 6 derniers mois. Relie ton Excel sur le PC pour voir ton bénéfice.' })));
-    }
-    if (st?.goal) { const val = st.goalType === 'profit' ? (st.monthProfit || 0) : (st.month || 0), p = Math.min(1, val / st.goal);
-      v.append(h('div', { className: 'card' }, h('b', { textContent: `🎯 Objectif du mois : ${euro(val)} / ${euro(st.goal)}${st.goalType === 'profit' ? ' de bénéfice' : ''}` }),
-        h('div', { style: 'height:10px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px' }, h('i', { style: `display:block;height:100%;width:${Math.round(p * 100)}%;background:var(--accent,#22d3ee)` })),
-        h('div', { className: 'sub', textContent: val >= st.goal ? '🎉 Objectif atteint !' : `Encore ${euro(st.goal - val)}` }))); }
-    if (st?.late) v.append(h('div', { className: 'card warnbox' }, h('b', { textContent: `⚠️ ${st.late} colis à déposer depuis plus de 2 jours` }), h('div', { className: 'sub', textContent: 'Dépose-les vite en point relais : Vinted peut annuler la commande.' })));
+    if (st?.late) v.append(h('div', { className: 'card warnbox' }, titled('b', 'alert', `${st.late} colis à déposer depuis plus de 2 jours`), h('div', { className: 'sub', textContent: 'Dépose-les vite en point relais : Vinted peut annuler la commande.' })));
     const rd = state?.returnsDone || [];
     if (rd.length) v.append(h('div', { className: 'card warnbox' }, h('b', { textContent: `Retour${rd.length > 1 ? 's' : ''} terminé${rd.length > 1 ? 's' : ''} : vérifie l’article` }),
       ...rd.map((r) => { const k = 'ret-' + r.tid, a = actions[k];
@@ -2259,8 +2331,9 @@ Réponds UNIQUEMENT en JSON :
       [...list.map((o) => o.label), state?.labelsAll].filter(Boolean).forEach((p) => getPdf(p).catch(() => {})); // préchargement : impression instantanée
       // préparation : coche chaque colis prêt (gardé sur ce téléphone), les colis à préparer d'abord, avec leur emplacement
       const prep = store.get('nova_prep') || {}; const nPrep = list.filter((o) => prep[o.tid]).length;
-      v.append(h('div', { className: 'card prep' }, h('div', { className: 'row' }, h('b', { textContent: `Préparation : ${nPrep}/${list.length} colis prêts` }), h('span', { className: 'grow' })), h('div', { className: 'goal-bar' }, h('i', { style: `width:${list.length ? Math.round(nPrep / list.length * 100) : 0}%` })),
-        ...[...list].sort((a, b) => Number(!!prep[a.tid]) - Number(!!prep[b.tid])).map((o) => { const cb = h('input', { type: 'checkbox', checked: !!prep[o.tid] }); cb.addEventListener('change', () => { const p2 = store.get('nova_prep') || {}; if (cb.checked) p2[o.tid] = Date.now(); else delete p2[o.tid]; store.set('nova_prep', p2); render(); });
+      const goPrep = h('button', { className: 'btn small primary', textContent: nPrep < list.length ? '▶ Un par un' : 'Revoir' }); goPrep.addEventListener('click', () => prepMode(list, state?.labelsAll || (list.length === 1 ? list[0].label : null)));
+      v.append(h('div', { className: 'card prep' }, h('div', { className: 'row' }, h('b', { textContent: `Préparation : ${nPrep}/${list.length} colis prêts` }), h('span', { className: 'grow' }), goPrep), h('div', { className: 'goal-bar' }, h('i', { style: `width:${list.length ? Math.round(nPrep / list.length * 100) : 0}%` })),
+        ...[...list].sort((a, b) => Number(!!prep[a.tid]) - Number(!!prep[b.tid]) || byPlace(a, b)).map((o) => { const cb = h('input', { type: 'checkbox', checked: !!prep[o.tid] }); cb.addEventListener('change', () => { const p2 = store.get('nova_prep') || {}; if (cb.checked) p2[o.tid] = Date.now(); else delete p2[o.tid]; store.set('nova_prep', p2); render(); });
           return h('label', { className: 'prep-row' + (prep[o.tid] ? ' done' : '') }, cb, h('span', { className: 'grow' }, h('b', { textContent: (o.skus || []).join(' + ') || o.title.slice(0, 30) }), h('small', { textContent: (o.place ? 'Rangé : ' + o.place + ' · ' : '') + o.title })), o.days >= 2 ? h('span', { className: 'pill err', textContent: o.days + ' j' }) : null); })));
       v.append(h('div', { className: 'list' }, list.map((o) => h('div', { className: 'li' }, thumb(o.photo),
         h('div', { className: 'meta' }, h('div', { className: 't', textContent: o.title }), h('div', { className: 's' }, skuChips(o), ' ' + euro(o.price), o.days >= 2 ? h('span', { className: 'pill err', textContent: ` vendu il y a ${o.days} j` }) : null), o.label ? null : h('div', { className: 's', textContent: 'Bordereau en préparation sur le PC…' })),
@@ -2274,7 +2347,7 @@ Réponds UNIQUEMENT en JSON :
       v.append(b);
     }
     if (rets.length) {
-      v.append(h('h2', { textContent: '↩️ Retours en cours' }));
+      v.append(titled('h2', 'back', 'Retours en cours'));
       v.append(h('div', { className: 'list' }, rets.map((o) => h('div', { className: 'li ret' }, thumb(o.photo), h('div', { className: 'meta' },
         h('div', { className: 't', textContent: o.title }),
         h('div', { className: 's' }, skuChips(o), ' ' + euro(o.price) + ' · ', h('span', { className: 'pill err', textContent: RET_TYPE[o.type] || 'Retour' })),
@@ -2282,11 +2355,28 @@ Réponds UNIQUEMENT en JSON :
         h('div', { className: 's eta', textContent: o.eta ? '📅 Arrivée du colis retour : ' + etaText(o.eta) : "📅 Date d'arrivée : dès que l'acheteur aura expédié" }))))));
     }
     if (transit.length) {
-      v.append(h('h2', { textContent: '🚚 En route et livrées' }));
+      v.append(titled('h2', 'truck', 'En route et livrées'));
       v.append(h('div', { className: 'list' }, transit.map((o) => h('div', { className: 'li' }, thumb(o.photo), h('div', { className: 'meta' },
         h('div', { className: 't', textContent: o.title }), h('div', { className: 's' }, skuChips(o), ' ' + euro(o.price)),
         h('div', { className: 's eta', textContent: o.deliveredAt ? `✅ Livré le ${new Date(o.deliveredAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}${o.closeAt ? ' · clôture le ' + new Date(o.closeAt).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : ''}` : o.eta ? '📅 Livraison estimée : ' + etaText(o.eta) : '🚚 ' + (o.step || 'Expédié') }))))));
     }
+    // chiffres du mois et objectif : après les colis (l'essentiel d'abord)
+    if (st && st.today) {
+      const ms = st.months || []; const max = Math.max(1, ...ms.map((m) => Math.max(m.profit || 0, st.hasExcel ? 0 : m.ca || 0)));
+      v.append(h('div', { className: 'card stats' },
+        h('div', { className: 'kp' },
+          h('div', {}, h('b', { textContent: euro(st.today.ca) }), h('span', { textContent: `aujourd’hui · ${st.today.n ?? st.today.sales ?? 0} vente${(st.today.n ?? st.today.sales ?? 0) > 1 ? 's' : ''}` })),
+          h('div', {}, h('b', { textContent: euro(st.month) }), h('span', { textContent: `ce mois · ${st.monthN || 0} vente${(st.monthN || 0) > 1 ? 's' : ''}` })),
+          st.hasExcel ? h('div', {}, h('b', { className: 'pos', textContent: euro(st.monthProfit || 0) }), h('span', { textContent: 'bénéfice du mois' })) : null,
+          st.wallet != null ? h('div', {}, h('b', { textContent: euro(st.wallet) }), h('span', { textContent: 'portefeuille en cours' })) : null),
+        ms.length ? h('div', { className: 'mbars' }, ms.map((m) => { const val = st.hasExcel ? m.profit : m.ca; return h('div', { className: 'mb' }, h('i', { style: `height:${Math.max(4, (Math.max(0, val) / max) * 100)}%` }), h('span', { textContent: m.label.replace('.', '') })); })) : null,
+        h('div', { className: 'sub', textContent: st.hasExcel ? `Barres : bénéfice des 6 derniers mois${st.monthKnown < st.monthN ? ` (prix d’achat connu pour ${st.monthKnown}/${st.monthN} ventes ce mois)` : ''}.` : 'Barres : chiffre d’affaires des 6 derniers mois. Relie ton Excel sur le PC pour voir ton bénéfice.' })));
+    }
+    if (st?.goal) { const val = st.goalType === 'profit' ? (st.monthProfit || 0) : (st.month || 0), p = Math.min(1, val / st.goal);
+      v.append(h('div', { className: 'card' }, titled('b', 'target', `Objectif du mois : ${euro(val)} / ${euro(st.goal)}${st.goalType === 'profit' ? ' de bénéfice' : ''}`),
+        h('div', { style: 'height:10px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px' }, h('i', { style: `display:block;height:100%;width:${Math.round(p * 100)}%;background:var(--accent,#22d3ee)` })),
+        h('div', { className: 'sub', textContent: val >= st.goal ? '🎉 Objectif atteint !' : `Encore ${euro(st.goal - val)}` }))); }
+    v.append(titled('h2', 'tools', 'Outils'), gestChatCard(), excelCard(), stockCard());
     if (state?.stats) v.append(h('div', { className: 'card' }, h('div', { className: 'sub', textContent: `${state.stats.online} annonces en ligne · ${state.stats.drafts} brouillons` }), state.updatedAt ? h('div', { className: 'sub', textContent: 'Mis à jour ' + ago(state.updatedAt) }) : null));
   }
 
