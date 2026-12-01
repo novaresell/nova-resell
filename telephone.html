@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nova sur téléphone</title>
+<style>
+:root{--bg:#14151a;--card:#1b1c23;--line:#2a2c35;--fg:#eceef3;--mut:#9599a8;--acc:#6d6cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,system-ui,Inter,sans-serif;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:560px;margin:0 auto}
+h1{font-size:24px;margin:6px 0 4px}h1 i{color:var(--acc);font-style:normal}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.card b{display:block;margin-bottom:6px}
+ol{padding-left:20px;margin:6px 0}li{margin:6px 0}
+textarea{width:100%;height:96px;background:#0f1014;color:#cfd2dc;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px ui-monospace,Menlo,monospace}
+button{width:100%;margin-top:10px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px;font:700 16px inherit}
+.ok{color:#4ade80}
+</style>
+</head>
+<body>
+<main>
+<h1>Nova <i>Resell</i> sur ton téléphone</h1>
+<p class="mut">Annonce IA depuis tes photos, republication et messages aux favoris, directement sur vinted.fr, sans le PC.</p>
+
+<div class="card">
+<b>1. Copie le code du favori</b>
+<textarea id="code" readonly></textarea>
+<button id="copy">Copier le code</button>
+<div id="done" class="ok" hidden>✅ Copié</div>
+</div>
+
+<div class="card">
+<b>2. Crée le favori « Nova »</b>
+<p class="mut" style="margin:0 0 6px">Sur iPhone (Safari, le plus simple) :</p>
+<ol>
+<li>Sur cette page, touche <b style="display:inline">Partager</b> → <b style="display:inline">Ajouter un signet</b>, nomme-le <b style="display:inline">Nova</b>, enregistre.</li>
+<li>Ouvre tes signets (📖) → <b style="display:inline">Modifier</b> → touche le signet <b style="display:inline">Nova</b>.</li>
+<li>Efface l'adresse et <b style="display:inline">colle le code</b> copié à l'étape 1. Valide.</li>
+</ol>
+<p class="mut" style="margin:10px 0 6px">Avec Brave : même principe (ajoute la page aux favoris, puis modifie l'adresse du favori et colle le code). Si Brave refuse, utilise Safari.</p>
+<p class="mut" style="margin:6px 0">Sur Android (Chrome, Brave) : crée le favori de la même façon, puis sur vinted.fr tape <b style="display:inline">Nova</b> dans la barre d'adresse et touche le favori proposé.</p>
+</div>
+
+<div class="card">
+<b>3. Utilise Nova</b>
+<ol>
+<li>Ouvre <b style="display:inline">vinted.fr</b> dans le navigateur (connecté à ton compte).</li>
+<li>Ouvre tes favoris et touche <b style="display:inline">Nova</b> : le panneau s'ouvre par-dessus Vinted.</li>
+<li>La 1re fois : onglet <b style="display:inline">⚙️ Réglages</b> → connecte ton compte Nova et colle ta clé API Claude.</li>
+</ol>
+<p class="mut">Garde l'écran allumé pendant que Nova publie ou envoie. Ne lance pas la même chose en même temps sur le PC.</p>
+</div>
+</main>
+<script>
+const code = "javascript:(function(){var s=document.createElement('script');s.src='https://novaresell.github.io/nova-resell/nova-mobile.js?v='+Date.now();document.body.appendChild(s)})();";
+const t = document.getElementById('code'); t.value = code;
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(code); } catch { t.focus(); t.select(); document.execCommand('copy'); }
+  document.getElementById('done').hidden = false;
+};
+</script>
+</body>
+</html>

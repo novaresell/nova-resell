@@ -1260,6 +1260,12 @@ Réponds UNIQUEMENT en JSON :
     const rl = h('button', { className: 'btn', textContent: 'Recharger l’appli' }); rl.addEventListener('click', () => location.reload());
     app.append(rl, h('div', { className: 'sub', textContent: 'Recharge l’appli pour récupérer la dernière version, si un bouton ou un écran ne réagit pas.' }));
     v.append(app);
+    // mode téléphone : Nova directement sur vinted.fr, sans le PC
+    const mob = h('div', { className: 'card' }, h('b', { textContent: '📲 Nova sans le PC' }),
+      h('div', { className: 'sub', textContent: 'Annonce IA depuis tes photos, republication et messages aux favoris, directement sur vinted.fr, même PC éteint.' }));
+    const mi = h('a', { className: 'btn primary', href: 'telephone.html', textContent: 'Installer (2 min)', style: 'display:block;text-align:center;text-decoration:none' });
+    const mo = h('a', { className: 'btn', href: 'https://www.vinted.fr/', target: '_blank', rel: 'noopener', textContent: 'Ouvrir Vinted (puis touche le favori « Nova »)', style: 'display:block;text-align:center;text-decoration:none;margin-top:8px' });
+    mob.append(mi, mo); v.append(mob);
     // signaler un problème : message + capture, avec la version et l'état du PC joints automatiquement
     const fbKind = { v: 'bug' };
     const seg = h('div', { className: 'chips' }, ...[['bug', 'Un problème'], ['idee', 'Une idée'], ['avis', 'Un avis']].map(([k, l]) => { const b = h('button', { type: 'button', className: 'chip' + (k === 'bug' ? ' on' : ''), textContent: l }); b.addEventListener('click', () => { fbKind.v = k; seg.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b)); }); return b; }));
@@ -1553,6 +1559,13 @@ Réponds UNIQUEMENT en JSON :
     if (!state) {
       v.append(h('div', { className: 'card help' }, h('b', { textContent: 'Relier ton PC (une seule fois)' }), h('ol', {}, h('li', { textContent: 'Sur ton PC, ouvre Nova Resell → ⚙︎ → « Compte Nova ».' }), h('li', { textContent: 'Connecte-toi avec le même e-mail et mot de passe qu’ici.' }), h('li', { textContent: 'Reviens ici : tout apparaît en quelques secondes.' }))));
       const b = h('button', { className: 'btn primary', textContent: 'Ajouter un article' }); b.addEventListener('click', go('photos')); v.append(b); return;
+    }
+    if (Date.now() - (state.updatedAt || 0) > 30 * 60000) {
+      const pc = h('div', { className: 'card help' }, h('b', { textContent: 'Ton PC est éteint ?' }),
+        h('div', { className: 'sub', textContent: 'Publie, republie et contacte tes favoris directement sur vinted.fr avec le favori « Nova ».' }));
+      const pb = h('a', { className: 'btn', href: store.get('nova_mobile_ok') ? 'https://www.vinted.fr/' : 'telephone.html', target: store.get('nova_mobile_ok') ? '_blank' : '', textContent: store.get('nova_mobile_ok') ? 'Ouvrir Vinted' : 'Installer Nova sur Vinted', style: 'display:block;text-align:center;text-decoration:none;margin-top:8px' });
+      pb.addEventListener('click', () => store.set('nova_mobile_ok', true));
+      pc.append(pb); v.append(pc);
     }
     const st = state.stats || {}, allK = state.statsAll && store.get('nova_kpi_all') !== false, K = allK ? state.statsAll : st;
     const sales = state.today ? state.today.sales : null;
