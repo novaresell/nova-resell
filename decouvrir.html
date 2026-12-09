@@ -3,241 +3,555 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nova Resell · l'agent IA gratuit pour vendre sur Vinted</title>
-<meta name="description" content="Gratuit : Nova Resell crée tes annonces Vinted à partir de tes photos, répond et négocie, imprime tes bordereaux et remplit ton stock par lots à chaque vente.">
+<title>Nova Resell · tu prends la photo, Nova vend sur Vinted</title>
+<meta name="description" content="Nova Resell écrit tes annonces Vinted à partir de tes photos, répond et négocie avec l'agent IA, prépare les bordereaux et remplit ton stock par lots. Sur ordinateur et sur téléphone. Gratuit pendant la bêta.">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://novaresell.github.io/nova-resell/decouvrir.html">
+<meta name="theme-color" content="#15133A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nova Resell · l'agent IA gratuit pour vendre sur Vinted">
-<meta property="og:description" content="Annonces écrites par l'IA, réponses et négociation automatiques, stock par lots, bordereaux et retours. Gratuit, pour Chrome et Brave.">
+<meta property="og:title" content="Nova Resell · tu prends la photo, Nova vend sur Vinted">
+<meta property="og:description" content="Annonces écrites par l'IA depuis tes photos, agent IA qui répond et négocie, mode téléphone, stock par lots, bordereaux. Gratuit pendant la bêta.">
 <meta property="og:image" content="https://novaresell.github.io/nova-resell/img/promo-poster.jpg">
 <meta property="og:url" content="https://novaresell.github.io/nova-resell/decouvrir.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-:root { --bg:#F4F6FB; --surface:#fff; --surface2:#EEF2FA; --text:#0E1530; --muted:#55607E; --line:#E1E6F0; --accent:#2563EB; --accent2:#06B6D4; --grad:linear-gradient(135deg,#06B6D4,#6366F1); color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg:#070B18; --surface:#0E152A; --surface2:#141D38; --text:#E9EEFB; --muted:#98A3C2; --line:#1D2847; --accent:#38BDF8; --accent2:#22D3EE; color-scheme: dark; } }
+:root {
+  --nuit: #15133A;      /* fond : ciel de nuit, du logo */
+  --encre: #1F1C4E;     /* surfaces */
+  --trait: #2F2B6B;     /* bordures */
+  --anneau: #7C6DFF;    /* violet de l'anneau du logo */
+  --anneau-clair: #A79CFF;
+  --kraft: #D9AE7E;     /* étiquette en carton */
+  --kraft-fonce: #8A5E33;
+  --lait: #F3F1FF;      /* texte */
+  --brume: #ABA6D6;     /* texte secondaire */
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --marker: "Permanent Marker", "Comic Sans MS", cursive;
+  color-scheme: dark;
+}
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--accent); }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-header .wrap { display: flex; align-items: center; gap: 12px; padding-block: 12px; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; color: var(--text); }
-.logo img { width: 34px; height: 34px; border-radius: 9px; }
-.logo span b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
-nav a { color: var(--muted); text-decoration: none; } nav a:hover { color: var(--text); }
-@media (max-width: 640px) { nav { display: none; } }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
-.btn.primary { background: var(--grad); color: #fff; border: 0; box-shadow: 0 10px 30px rgba(37, 99, 235, .25); }
-.hero { padding-block: 64px 40px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
-@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); padding-top: 36px; } }
-.pill { display: inline-block; padding: 5px 12px; border-radius: 99px; background: var(--surface2); color: var(--muted); font-size: 13px; font-weight: 600; }
-h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -1.2px; margin: 16px 0; text-wrap: balance; }
-h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { font-size: 18px; color: var(--muted); max-width: 34em; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.small { font-size: 13px; color: var(--muted); margin-top: 12px; }
-.shot { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(5, 10, 30, .25); width: 100%; height: auto; display: block; }
-section { padding-block: 56px; }
-h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.6px; margin: 0 0 8px; text-wrap: balance; }
-.sub { color: var(--muted); margin: 0 0 30px; max-width: 40em; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
-.card .ico { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: var(--surface2); font-size: 21px; margin-bottom: 12px; }
-.card h3 { margin: 0 0 6px; font-size: 17px; }
-.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-.steps { counter-reset: s; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
-.step { counter-increment: s; }
-.step::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; margin-bottom: 12px; }
-.gallery { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 700px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
-.gallery figure { margin: 0; } .gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
-video { width: 100%; max-width: 100%; border-radius: 16px; border: 1px solid var(--line); display: block; background: #000; }
-.price { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 820px; }
-@media (max-width: 640px) { .price { grid-template-columns: minmax(0, 1fr); } }
-.price .card.hl { border-color: var(--accent); }
-.amount { font-size: 34px; font-weight: 800; margin: 8px 0; }
-.price ul { padding-left: 18px; margin: 12px 0 0; color: var(--muted); font-size: 14.5px; } .price li { margin: 4px 0; }
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
-summary { cursor: pointer; font-weight: 600; } details p { color: var(--muted); margin: 10px 0 0; }
-footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-</style>
-<style>
-.qr-card{display:flex;gap:14px;align-items:center;margin-top:18px;padding:12px;border-radius:14px;border:1px solid var(--line);max-width:420px}.qr-card .qr{width:96px;height:96px;flex:none;background:#fff;border-radius:10px;padding:4px}.qr-card .qr svg{width:100%;height:100%;display:block}.qr-card b{display:block;margin-bottom:4px}.qr-card span{font-size:13px;color:var(--muted)}
-header .btn{padding:9px 14px;font-size:14px;margin-left:8px}
-@media (max-width:640px){header .btn{margin-left:auto}}
-.pill b{color:var(--accent)}
-.hero-vis{position:relative}
-.toast{position:absolute;left:-18px;bottom:-22px;max-width:300px;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px rgba(5,10,30,.22);font-size:13.5px;line-height:1.35}
-.toast .ti{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:18px}
-.toast small{display:block;color:var(--muted)} .toast .ok{color:#16A34A;font-weight:700}
-@media (max-width:560px){.toast{position:static;margin-top:12px;max-width:none}}
-.strip{border-block:1px solid var(--line);background:var(--surface)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;padding-block:16px;font-weight:600;font-size:14.5px;color:var(--muted)}
-.strip span{white-space:nowrap}
-.split{display:grid;gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
-@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
-.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
-.ticks li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface2);color:var(--accent);font-weight:800;font-size:13px;margin-top:2px}
-.ticks b{display:block}.ticks span{color:var(--muted);font-size:14.5px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{padding:9px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14.5px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,560px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.rail figure{margin:0;scroll-snap-align:start}.rail figcaption{font-size:14px;color:var(--muted);margin-top:8px}
-.sec4{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:900px){.sec4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.sec4{grid-template-columns:minmax(0,1fr)}}
-.price{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-@media (max-width:640px){.price{grid-template-columns:minmax(0,1fr)}}
-.cost{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--surface2);font-size:14.5px}
-.cost b{font-size:18px}
-.final{text-align:center;background:var(--surface);border-block:1px solid var(--line)}
-.final .ctas{justify-content:center}
-.final p{color:var(--muted);margin:0 auto;max-width:36em}
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--nuit); color: var(--lait); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--anneau-clair); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--kraft); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.6vw, 54px); }
+h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+.lead { color: var(--brume); font-size: 19px; max-width: 60ch; margin-top: 16px; }
+section { padding-block: clamp(72px, 10vw, 128px); }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--kraft); color: var(--nuit); padding: 8px 12px; }
+
+/* boutons */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font: 700 17px var(--body); text-decoration: none; border: 2px solid transparent; transition: transform .15s, background .15s; }
+.btn:active { transform: scale(.98); }
+.btn-main { background: var(--anneau); color: #fff; }
+.btn-main:hover { background: #8D80FF; }
+.btn-ghost { border-color: var(--trait); color: var(--lait); }
+.btn-ghost:hover { border-color: var(--anneau); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+
+/* en-tête */
+header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--nuit) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--trait); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 800 20px var(--display); color: var(--lait); text-decoration: none; letter-spacing: -0.01em; }
+.logo img { width: 36px; height: 36px; border-radius: 10px; }
+nav.menu { display: flex; gap: 22px; margin-left: auto; }
+nav.menu a { color: var(--brume); text-decoration: none; font-size: 15px; }
+nav.menu a:hover { color: var(--lait); }
+header.top .btn { padding: 10px 18px; font-size: 15px; }
+@media (max-width: 860px) { nav.menu { display: none; } header.top .btn { margin-left: auto; } }
+
+/* accueil */
+.hero { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 112px); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px; background: radial-gradient(closest-side, rgba(124, 109, 255, .28), transparent); pointer-events: none; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; position: relative; }
+.hero h1 { font-size: clamp(46px, 6.6vw, 84px); }
+.hero h1 span { display: block; color: var(--kraft); }
+.hero .lead { font-size: 20px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.reassure { margin-top: 18px; color: var(--brume); font-size: 15px; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .tagstage { min-height: 0; padding-top: 24px; } .tag { margin-top: 40px; } .tag .string { height: 64px; } }
+
+/* l'étiquette animée */
+.tagstage { position: relative; display: grid; place-items: center; min-height: 520px; }
+.tag .string { position: absolute; bottom: calc(100% - 22px); left: 50%; width: 2px; height: 140px; background: linear-gradient(transparent, var(--kraft-fonce) 40%); transform: translateX(-50%) rotate(2.5deg); transform-origin: 50% 100%; }
+.tag { position: relative; width: min(100%, 400px); background: var(--kraft); color: #2B1B0B; border-radius: 14px 14px 18px 18px; padding: 46px 26px 24px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .06); transform: rotate(-2.5deg); transform-origin: 50% 0; margin-top: 64px;
+  background-image: radial-gradient(rgba(90, 55, 20, .09) 1px, transparent 1px); background-size: 5px 5px; }
+.tag::before { content: ""; position: absolute; top: 16px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--nuit); box-shadow: 0 0 0 4px #C49663; }
+.tag .row { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: start; }
+.photo { aspect-ratio: 4 / 5; border-radius: 8px; background: #EDE4D6; display: grid; place-items: center; overflow: hidden; position: relative; }
+.photo svg { width: 82%; }
+.photo .scan { position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(transparent, rgba(124, 109, 255, .45), transparent); top: -30%; opacity: 0; }
+.tag .title { font: 700 19px/1.25 var(--display); min-height: 3.8em; letter-spacing: -0.01em; }
+.tag .title .caret { display: inline-block; width: 2px; height: 1em; background: #2B1B0B; vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; min-height: 64px; align-content: flex-start; }
+.chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1.5px solid rgba(43, 27, 11, .35); }
+.tag .bottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 16px; border-top: 1.5px dashed rgba(43, 27, 11, .35); padding-top: 12px; }
+.price { font: 44px/1 var(--marker); color: #2B1B0B; transform: rotate(-4deg); }
+.price small { display: block; font: 12px var(--body); transform: rotate(4deg); color: #5A3D1F; margin-top: 6px; }
+.sku { font: 700 15px var(--display); background: #2B1B0B; color: var(--kraft); padding: 4px 10px; border-radius: 6px; }
+.stamp { position: absolute; right: 74px; bottom: 30px; font: 800 26px var(--display); letter-spacing: .06em; color: var(--anneau); border: 4px solid var(--anneau); border-radius: 10px; padding: 2px 14px; transform: rotate(-14deg) scale(1); background: rgba(243, 241, 255, .85); }
+.status { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 8px; width: min(100%, 400px); }
+.status li { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--brume); }
+.status li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--trait); flex: none; }
+.status li.done { color: var(--lait); }
+.status li.done::before { background: var(--anneau); border-color: var(--anneau); }
+.replay { position: absolute; right: 0; top: 8px; background: none; border: 1px solid var(--trait); color: var(--brume); border-radius: 999px; padding: 6px 12px; font: 13px var(--body); cursor: pointer; }
+.replay:hover { color: var(--lait); border-color: var(--anneau); }
+/* états de l'animation (posés par le script) */
+.anim .chip, .anim .price, .anim .sku, .anim .stamp { opacity: 0; }
+.anim .chip.on, .anim .price.on, .anim .sku.on { opacity: 1; transition: opacity .35s; }
+.anim .stamp.on { opacity: 1; animation: stamp .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes stamp { from { transform: rotate(-14deg) scale(2.2); opacity: 0; } }
+.anim .photo.scanning .scan { opacity: 1; animation: scan 1.2s ease-in-out 2; }
+@keyframes scan { to { top: 100%; } }
+
+/* corvées */
+.chores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.chores ul { list-style: none; padding: 0; margin: 0; }
+.chores li { display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--trait); }
+.chores li .box { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--anneau); display: grid; place-items: center; transform: translateY(3px); }
+.chores li .box svg { width: 14px; height: 14px; color: var(--anneau-clair); }
+.chores li s { color: var(--brume); text-decoration-color: var(--anneau); text-decoration-thickness: 2px; }
+.chores li em { font-style: normal; font-size: 14px; color: var(--anneau-clair); white-space: nowrap; }
+.yours { background: var(--kraft); color: #2B1B0B; border-radius: 18px; padding: 28px; margin-top: 28px; }
+.yours h3 { font-size: 19px; }
+.yours ol { margin: 12px 0 0; padding-left: 0; list-style: none; display: grid; gap: 6px; counter-reset: y; }
+.yours li { counter-increment: y; font: 26px/1.3 var(--marker); }
+.yours li::before { content: counter(y) ". "; }
+@media (max-width: 860px) { .chores { grid-template-columns: 1fr; } }
+
+/* les trois atouts */
+.atouts { display: grid; gap: clamp(64px, 8vw, 112px); margin-top: 56px; }
+.atout { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.atout:nth-child(even) .txt { order: 2; }
+.atout .txt p { color: var(--brume); margin-top: 14px; max-width: 52ch; }
+.atout ul { margin: 18px 0 0; padding-left: 20px; color: var(--lait); }
+.atout ul li { margin: 6px 0; }
+.atout ul li::marker { color: var(--kraft); }
+.atout .label { display: inline-block; font: 700 14px var(--body); color: var(--kraft); margin-bottom: 12px; }
+.atout h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; }
+.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--trait); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); background: var(--encre); }
+@media (max-width: 860px) { .atout { grid-template-columns: 1fr; } .atout:nth-child(even) .txt { order: 0; } }
+
+/* téléphone dessiné */
+.phone { width: 280px; margin: 0 auto; border-radius: 40px; border: 10px solid #0E0C29; background: #FAFAFA; color: #1A1A1A; padding: 18px 14px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px var(--trait); font-size: 13px; }
+.phone .bar { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; margin-bottom: 12px; }
+.phone .sheet { background: #fff; border: 1px solid #E5E5EA; border-radius: 16px; padding: 12px; }
+.phone .sheet b { font-family: var(--display); }
+.phone .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+.phone .pics span { aspect-ratio: 1; border-radius: 8px; background: #EDE4D6; display: grid; place-items: center; }
+.phone .pics svg { width: 70%; }
+.phone .field { border: 1px solid #E5E5EA; border-radius: 10px; padding: 7px 9px; margin-top: 6px; }
+.phone .field small { display: block; color: #8E8E93; font-size: 10px; }
+.phone .go { margin-top: 10px; background: var(--anneau); color: #fff; border-radius: 12px; padding: 10px; text-align: center; font-weight: 700; }
+.phone .hint { margin-top: 10px; color: #8E8E93; font-size: 11px; text-align: center; }
+
+/* toutes les fonctions, dans l'ordre d'une vente */
+.journey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 2px solid var(--anneau); }
+.step { padding: 28px 28px 8px 0; position: relative; }
+.step + .step { padding-left: 28px; border-left: 1px solid var(--trait); }
+.step::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--anneau); }
+.step + .step::before { left: 28px; }
+.step h3 { font-size: 26px; font-weight: 800; }
+.step > p { color: var(--brume); margin-top: 4px; font-size: 15px; }
+.step dl { margin: 22px 0 0; }
+.step dt { font-weight: 700; margin-top: 16px; }
+.step dd { margin: 2px 0 0; color: var(--brume); font-size: 15px; }
+@media (max-width: 860px) { .journey { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--anneau); } .step, .step + .step { padding: 0 0 32px 28px; border-left: 0; } .step::before, .step + .step::before { left: -8px; top: 6px; } }
+
+/* calculateur */
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; background: var(--encre); border: 1px solid var(--trait); border-radius: 24px; padding: clamp(28px, 4vw, 56px); }
+.calc label { display: block; font-weight: 700; margin-top: 28px; }
+.calc output { font: 800 22px var(--display); color: var(--kraft); }
+input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--anneau); height: 28px; }
+.result { text-align: left; }
+.result .big { font: 800 clamp(72px, 10vw, 128px)/0.9 var(--display); letter-spacing: -0.04em; color: var(--lait); }
+.result .big small { font-size: .32em; letter-spacing: 0; color: var(--brume); margin-left: 6px; }
+.result p { color: var(--brume); margin-top: 14px; }
+.note { font-size: 14px; color: var(--brume); margin-top: 22px; }
+@media (max-width: 860px) { .calc { grid-template-columns: 1fr; } }
+
+/* sécurité */
+.safe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
+.safe h3 { font-size: 19px; }
+.safe p { color: var(--brume); margin-top: 8px; font-size: 15px; }
+.safe svg { width: 28px; height: 28px; color: var(--kraft); margin-bottom: 14px; }
+@media (max-width: 960px) { .safe { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .safe { grid-template-columns: 1fr; } }
+
+/* prix */
+.pricing { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 4vw, 56px); margin-top: 48px; align-items: start; }
+.plan { background: var(--lait); color: var(--nuit); border-radius: 24px; padding: clamp(28px, 4vw, 44px); }
+.plan .amount { font: 800 96px/1 var(--display); letter-spacing: -0.04em; margin-top: 8px; }
+.plan .amount small { font-size: 20px; letter-spacing: 0; color: #4B4780; margin-left: 4px; }
+.plan > p { color: #4B4780; margin-top: 8px; }
+.plan ul { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.plan li { display: flex; gap: 8px; align-items: baseline; font-size: 15px; }
+.plan li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--anneau); transform: translateY(-1px); }
+.plan .btn-main { width: 100%; justify-content: center; }
+.aside-price { display: grid; gap: 28px; }
+.aside-price h3 { font-size: 19px; }
+.aside-price p { color: var(--brume); margin-top: 8px; font-size: 15px; }
+@media (max-width: 860px) { .pricing { grid-template-columns: 1fr; } .plan ul { grid-template-columns: 1fr; } }
+
+/* questions */
+.faq { margin-top: 40px; max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--trait); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font: 700 19px/1.3 var(--display); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 400 30px var(--body); color: var(--kraft); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--brume); padding: 0 0 22px; max-width: 68ch; }
+
+/* fin */
+.final { text-align: left; }
+.final .box { border-radius: 28px; padding: clamp(36px, 6vw, 80px); background: var(--anneau); color: #fff; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; position: relative; overflow: hidden; }
+.final .box::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; border: 18px solid rgba(255, 255, 255, .14); transform: scaleX(1.6) rotate(-20deg); }
+.final h2 { font-size: clamp(34px, 5vw, 60px); }
+.final p { margin-top: 12px; color: #E8E5FF; }
+.final .btn { background: #fff; color: var(--nuit); position: relative; z-index: 1; }
+.qr { display: flex; gap: 16px; align-items: center; margin-top: 28px; position: relative; z-index: 1; }
+.qr div { width: 92px; height: 92px; background: #fff; border-radius: 10px; padding: 4px; flex: none; }
+.qr p { font-size: 14px; margin: 0; }
+.qr a { color: #fff; }
+@media (max-width: 760px) { .final .box { grid-template-columns: 1fr; } }
+footer { border-top: 1px solid var(--trait); padding-block: 32px 48px; color: var(--brume); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
+footer a { color: var(--brume); }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="#"><img src="icon-192.png" alt=""><span>Nova <b>Resell</b></span></a>
-  <nav><a href="#fonctions">Fonctions</a><a href="#nouveau">Nouveau</a><a href="#securite">Sécurité</a><a href="#prix">Prix</a><a href="#faq">Questions</a><a href="aide.html">Aide</a></nav>
-  <a class="btn primary storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">Essayer</a>
-</div></header>
+<a class="skip" href="#main">Aller au contenu</a>
 
-<main>
-<div class="wrap hero">
-  <div>
-    <span class="pill"><b>Gratuit</b> pendant la bêta · Chrome, Brave et téléphone</span>
-    <h1>Vends sur Vinted <em>sans y passer tes soirées</em></h1>
-    <p class="lead">Tu prends les photos, Nova écrit l'annonce, propose le prix, répond, négocie et prépare le bordereau. Ton stock par lots se remplit tout seul à chaque vente.</p>
-    <div class="ctas">
-      <a class="btn primary storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">⬇️ Ajouter à Chrome, c'est gratuit</a>
-      <a class="btn" href="#images">👀 Voir en images</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="decouvrir.html"><img src="icon-192.png" alt="">Nova Resell</a>
+    <nav class="menu" aria-label="Sections">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#telephone">Téléphone</a>
+      <a href="#securite">Sécurité</a>
+      <a href="#prix">Prix</a>
+      <a href="#questions">Questions</a>
+      <a href="aide.html">Guide</a>
+    </nav>
+    <a class="btn btn-main storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">Ajouter à Chrome</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ACCUEIL : l'étiquette qui se remplit toute seule -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tu prends la photo. <span>Nova vend le reste.</span></h1>
+      <p class="lead">Nova Resell écrit ton annonce Vinted à partir de tes photos, la publie à la bonne heure, répond aux acheteurs, négocie et prépare le bordereau. Il te reste à emballer.</p>
+      <div class="cta-row">
+        <a class="btn btn-main storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+          Ajouter Nova à Chrome
+        </a>
+        <a class="btn btn-ghost" href="#fonctions">Voir ce que Nova fait</a>
+      </div>
+      <p class="reassure">Gratuit pendant la bêta, sans carte bancaire. Marche sur Chrome, Brave et ton téléphone. Nova ne te demande jamais ton mot de passe Vinted.</p>
     </div>
-    <p class="small">Sans carte bancaire · aucun mot de passe Vinted demandé · marche aussi sur Brave</p>
-    <div class="qr-card"><div class="qr" data-qr="https://novaresell.github.io/nova-resell/"></div><div><b>L'appli sur ton téléphone</b><span>Scanne avec l'appareil photo, puis « Ajouter à l'écran d'accueil ». Ou <a href="./">ouvre-la ici</a>.</span></div></div>
-  </div>
-  <div class="hero-vis">
-    <img class="shot" src="img/v128-brouillons.jpg" alt="Nova Resell 1.28 : brouillons en grille et panneau État de Nova" width="1280" height="800">
-    <div class="toast" aria-hidden="true"><div class="ti">💸</div><div><b>Vendu · Jean Levi's 501 W32</b><small>24 € · lot « 30 jeans Levi's » · <span class="ok">bénéfice +19 €</span></small></div></div>
-  </div>
-</div>
 
-<div class="strip"><div class="wrap"><span>📸 Annonces IA</span><span>💬 Réponses et négo</span><span>🧺 Stock par lots</span><span>📦 Bordereaux</span><span>🔁 Republication</span><span>📊 Bénéfice réel</span></div></div>
-
-<section id="fonctions"><div class="wrap">
-  <h2>Tout ce qui te prend du temps, Nova le fait</h2>
-  <p class="sub">Pensé pour les revendeurs : ballots, brocantes, friperies, collections. Chaque automatisme s'active ou se coupe d'un clic.</p>
-  <div class="grid">
-    <div class="card"><div class="ico">📸</div><h3>Annonces en 30 secondes</h3><p>Glisse les photos : titre, description, catégorie, marque, taille, état et prix basé sur les articles réellement vendus.</p></div>
-    <div class="card"><div class="ico">💬</div><h3>Réponses et négociation</h3><p>L'assistant répond aux questions, retient tes infos (réservation, envoi…) et négocie par paliers, jamais sous ton prix plancher.</p></div>
-    <div class="card"><div class="ico">🗂️</div><h3>Messagerie bien rangée</h3><p>Tous tes comptes au même endroit, triés en dossiers : questions, ventes, litiges, retours.</p></div>
-    <div class="card"><div class="ico">❤️</div><h3>Favoris qui deviennent des ventes</h3><p>Message et offre à ceux qui aiment tes articles, lot proposé quand quelqu'un en aime plusieurs.</p></div>
-    <div class="card"><div class="ico">🗓️</div><h3>Publication aux bonnes heures</h3><p>Tes brouillons partent aux heures où ça vend, et les annonces anciennes sont republiées. Les annonces ne dorment plus.</p></div>
-    <div class="card"><div class="ico">📦</div><h3>Bordereaux avec ton SKU</h3><p>Regroupés en A4 ou thermique, avec le SKU pour retrouver l'article. Rappel point relais et demande d'avis.</p></div>
-    <div class="card"><div class="ico">↩️</div><h3>Retours et litiges suivis</h3><p>Sur ton téléphone : où est le colis, le point relais exact, l'itinéraire, et une notif quand il arrive.</p></div>
-    <div class="card"><div class="ico">💾</div><h3>Sauvegardes de ton dressing</h3><p>Annonces et photos d'origine gardées en lieu sûr, et transfert vers un autre compte.</p></div>
-    <div class="card"><div class="ico">📊</div><h3>Stock par lots et bénéfice réel</h3><p>Ajoute un ballot une fois, chaque vente remplit une ligne. Pose une question à Nova, il répond avec tes vrais chiffres.</p></div>
+    <div class="tagstage" id="demo" aria-label="Exemple : Nova transforme une photo en annonce, puis l'article est vendu">
+      <button class="replay" type="button" id="replay" hidden>Revoir</button>
+      <div class="tag">
+        <div class="string" aria-hidden="true"></div>
+        <div class="row">
+          <div class="photo" aria-hidden="true">
+            <svg viewBox="0 0 100 110"><path d="M30 8 L12 18 L2 46 L16 52 L22 36 L22 104 L78 104 L78 36 L84 52 L98 46 L88 18 L70 8 Q50 22 30 8Z" fill="#1F2B55"/><g fill="#F4F2EC"><rect x="22" y="58" width="56" height="5"/><rect x="22" y="70" width="56" height="5"/><rect x="22" y="82" width="56" height="5"/><rect x="22" y="94" width="56" height="5"/></g><path d="M30 8 Q50 22 70 8" stroke="#152043" stroke-width="3" fill="none"/></svg>
+            <div class="scan"></div>
+          </div>
+          <div>
+            <div class="title" id="dTitle">Pull Tommy Hilfiger rayé marine, femme, taille M</div>
+            <div class="chips">
+              <span class="chip">Tommy Hilfiger</span><span class="chip">Taille M</span><span class="chip">Très bon état</span><span class="chip">Pulls</span><span class="chip">Coton</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom">
+          <div class="price">28 €<small>prix tiré des ventes réelles</small></div>
+          <span class="sku">#P12</span>
+        </div>
+        <div class="stamp" aria-hidden="true">VENDU</div>
+      </div>
+      <ul class="status" id="dStatus">
+        <li class="done">3 photos reçues</li>
+        <li class="done">Annonce écrite par l'IA</li>
+        <li class="done">Publiée à 19 h 40, l'heure où ça vend</li>
+        <li class="done">Vendu, bordereau prêt et ligne de stock remplie</li>
+      </ul>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="nouveau"><div class="wrap split">
-  <div>
-    <span class="tag">Nouveau · version 1.28</span>
-    <h2>Plus clair, plus léger, plus fiable</h2>
-    <p class="sub">Une interface refaite de zéro, et moins de choses en fond pour que Vinted réponde vite.</p>
-    <ul class="ticks">
-      <li><div><b>Barre d'icônes et brouillons en grille</b><span>Tes brouillons avec leur photo, prix et taille modifiables sur place, ou en liste compacte.</span></div></li>
-      <li><div><b>Vérification rapide</b><span>Un brouillon à la fois, en grand : Entrée pour publier, M pour modifier, flèche pour passer.</span></div></li>
-      <li><div><b>Stock par lots</b><span>« 30 jeans Levi's, 150 € » : Nova crée 30 lignes à 5 €, et chaque vente remplit la suivante.</span></div></li>
-      <li><div><b>État de Nova</b><span>Vinted, file d'attente, téléphone, clé IA, sauvegarde : tout est visible, et « Tout réparer » relance ce qui bloque.</span></div></li>
+<!-- LES CORVÉES -->
+<section style="padding-top:0">
+  <div class="wrap chores">
+    <div>
+      <h2>Ta liste de corvées, rayée par Nova</h2>
+      <p class="lead">Revendre sur Vinted, c'est surtout de la saisie, des réponses et du suivi. Nova s'en charge, toi tu gardes ce qu'aucun logiciel ne peut faire à ta place.</p>
+      <div class="yours">
+        <h3>Ce qu'il te reste à faire</h3>
+        <ol><li>Prendre les photos</li><li>Emballer</li><li>Déposer le colis</li></ol>
+      </div>
+    </div>
+    <ul aria-label="Ce que Nova fait pour toi">
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Écrire titre, description, marque, taille, état</s><em>annonce IA</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Chercher le bon prix</s><em>ventes réelles</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Republier les annonces qui dorment</s><em>republication</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Répondre « toujours dispo ? » pour la 40e fois</s><em>agent IA</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Négocier les offres à 5 €</s><em>négociation</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Écrire à ceux qui ont mis en favori</s><em>favoris</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Télécharger et imprimer les bordereaux</s><em>après-vente</em></li>
+      <li><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><s>Noter la vente dans le tableau de stock</s><em>stock par lots</em></li>
     </ul>
   </div>
-  <img class="shot" src="img/v128-stock.jpg" alt="Stock par lots dans Nova Resell 1.28" loading="lazy" width="1280" height="800">
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <h2>Pas que des vêtements</h2>
-  <p class="sub">L'IA reconnaît aussi ce que tu revends à côté.</p>
-  <div class="chips"><span>👕 Vêtements</span><span>👟 Sneakers</span><span>👜 Accessoires</span><span>🃏 Cartes à collectionner</span><span>📚 Mangas et livres</span><span>🎮 Jeux vidéo et consoles</span><span>🧸 Objets et déco</span></div>
-</div></section>
+<!-- LES TROIS ATOUTS -->
+<section id="fonctions" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ce que Nova fait mieux que tout le reste</h2>
+    <p class="lead">Trois choses qu'on trouve rarement dans un outil Vinted, et que Nova inclut pour tout le monde.</p>
 
-<section><div class="wrap">
-  <h2>Comment ça marche</h2>
-  <p class="sub">Trois minutes pour démarrer.</p>
-  <div class="steps">
-    <div class="card step"><h3>Installe Nova</h3><p>Ajoute l'extension à Chrome ou Brave et crée ton compte Nova. C'est gratuit.</p></div>
-    <div class="card step"><h3>Branche l'IA</h3><p>Colle ta clé Claude, guide pas à pas fourni. Tu paies l'IA au centime près, en général moins d'1 € par mois.</p></div>
-    <div class="card step"><h3>Ouvre vinted.fr</h3><p>Nova travaille dans un panneau à côté de la page, avec ta session. Active ce que tu veux, garde le reste en main.</p></div>
+    <div class="atouts">
+      <article class="atout">
+        <div class="txt">
+          <span class="label">Annonce IA depuis tes photos</span>
+          <h3>Des photos en vrac, une annonce prête en 30 secondes</h3>
+          <p>Pas de modèle à remplir : l'IA regarde tes photos et écrit tout. Tu relis en grand, tu appuies sur Entrée, c'est publié.</p>
+          <ul>
+            <li>Titre, description, catégorie, marque, taille et état</li>
+            <li>Mesures lues sur les photos, taille déduite du guide</li>
+            <li>Prix basé sur les articles réellement vendus</li>
+            <li>Photos remises droites et recadrées</li>
+            <li>Ton SKU ajouté au titre pour retrouver l'article</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="img/v128-brouillons.jpg" alt="Les brouillons écrits par Nova : photo, titre, prix et taille de chaque article" width="1280" height="800" loading="lazy"></div>
+      </article>
+
+      <article class="atout">
+        <div class="txt">
+          <span class="label">Agent IA de réponses</span>
+          <h3>Un vendeur qui répond pendant que tu dors</h3>
+          <p>L'agent lit les nouveaux messages et répond avec les infos de l'article et tes propres réponses types. Il négocie par paliers et ne descend jamais sous ton prix plancher.</p>
+          <ul>
+            <li>Envoi, mesures, authenticité, photos portées, état</li>
+            <li>Il retient tes réponses pour la prochaine fois</li>
+            <li>Tutoiement ou vouvoiement, ton et langue à ton goût</li>
+            <li>Ne touche jamais aux litiges ni aux retours : il te les laisse</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="img/agent-ia.jpg" alt="Les réglages de l'agent IA : mode automatique, négociation, réponses types par sujet" width="980" height="850" loading="lazy"></div>
+      </article>
+
+      <article class="atout" id="telephone">
+        <div class="txt">
+          <span class="label">Mode téléphone</span>
+          <h3>Ton Vinted en poche, sans ordinateur</h3>
+          <p>Un favori « Nova » sur vinted.fr suffit : sur ton téléphone, tu crées une annonce IA à partir des photos que tu viens de prendre, tu republies et tu écris à tes favoris. L'appli Nova te montre tes ventes, les colis du matin et les retours.</p>
+          <ul>
+            <li>Annonce IA depuis la pellicule, en deux touches</li>
+            <li>Republier et écrire aux favoris depuis le canapé</li>
+            <li>Notification quand un colis arrive au point relais</li>
+          </ul>
+          <div class="cta-row" style="margin-top:24px"><a class="btn btn-ghost" href="telephone.html">Installer le mode téléphone</a></div>
+        </div>
+        <div class="phone" aria-label="Le mode téléphone : une annonce créée depuis trois photos">
+          <div class="bar"><span>19:38</span><span>vinted.fr</span></div>
+          <div class="sheet">
+            <b>Nova · nouvelle annonce</b>
+            <div class="pics" aria-hidden="true">
+              <span><svg viewBox="0 0 100 110"><path d="M30 8 L12 18 L2 46 L16 52 L22 36 L22 104 L78 104 L78 36 L84 52 L98 46 L88 18 L70 8 Q50 22 30 8Z" fill="#3E5C8A"/></svg></span>
+              <span><svg viewBox="0 0 100 110"><path d="M30 8 L12 18 L2 46 L16 52 L22 36 L22 104 L78 104 L78 36 L84 52 L98 46 L88 18 L70 8 Q50 22 30 8Z" fill="#3E5C8A"/><rect x="40" y="30" width="20" height="10" fill="#E8E1D3"/></svg></span>
+              <span><svg viewBox="0 0 100 110"><rect x="20" y="30" width="60" height="50" rx="4" fill="#3E5C8A"/><rect x="28" y="40" width="44" height="6" fill="#E8E1D3"/></svg></span>
+            </div>
+            <div class="field"><small>Titre</small>Sweat Champion bleu ciel, homme, taille L</div>
+            <div class="field"><small>État · Prix</small>Très bon état · 22 €</div>
+            <div class="go">Publier sur Vinted</div>
+            <div class="hint">Écrit par l'IA à partir de tes 3 photos</div>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="images"><div class="wrap">
-  <h2>En images</h2>
-  <p class="sub">Fais défiler.</p>
-  <div class="rail">
-    <figure><img class="shot" src="img/v128-rapide.jpg" alt="Vérification rapide d'un brouillon" loading="lazy" width="1280" height="800"><figcaption>La vérification rapide : publie au clavier</figcaption></figure>
-    <figure><img class="shot" src="img/v128-accueil.jpg" alt="Aujourd'hui : chiffres du mois et pilote automatique" loading="lazy" width="1280" height="800"><figcaption>Aujourd'hui : ton mois et ce que Nova a fait</figcaption></figure>
-    <figure><img class="shot" src="img/v128-auto.jpg" alt="Onglet Automatismes" loading="lazy" width="1280" height="800"><figcaption>Les automatismes, un interrupteur chacun</figcaption></figure>
-    <figure><img class="shot" src="img/3-messagerie.jpg" alt="Messagerie rangée en dossiers" loading="lazy" width="1280" height="800"><figcaption>La messagerie de tous tes comptes, en dossiers</figcaption></figure>
-    <figure><img class="shot" src="img/4-retours.jpg" alt="Suivi des retours sur téléphone avec point relais" loading="lazy" width="1280" height="800"><figcaption>Les retours sur ton téléphone, point relais compris</figcaption></figure>
+<!-- TOUTES LES FONCTIONS, DANS L'ORDRE D'UNE VENTE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Du ballot au colis, tout le parcours</h2>
+    <p class="lead">Chaque automatisme s'allume ou se coupe d'un interrupteur. Tu choisis ce que Nova fait seul et ce que tu valides.</p>
+    <div class="journey">
+      <div class="step">
+        <h3>Mettre en vente</h3>
+        <p>Avant que l'acheteur arrive</p>
+        <dl>
+          <dt>Vérification rapide</dt><dd>Un brouillon à la fois, en grand : Entrée pour publier.</dd>
+          <dt>Publication aux bonnes heures</dt><dd>Tes brouillons partent quand les acheteurs sont là.</dd>
+          <dt>Republication</dt><dd>Les annonces qui dorment repassent en haut, un peu moins chères si tu veux.</dd>
+          <dt>Annonces en double</dt><dd>Nova garde celle qui a le plus de favoris.</dd>
+          <dt>Annonces mortes</dt><dd>Alerte quand un article ne plaît à personne.</dd>
+        </dl>
+      </div>
+      <div class="step">
+        <h3>Vendre</h3>
+        <p>Quand l'acheteur hésite</p>
+        <dl>
+          <dt>Messages aux favoris</dt><dd>Un mot et une offre à chaque nouveau favori, un lot à ceux qui aiment plusieurs articles.</dd>
+          <dt>Agent IA et négociation</dt><dd>Réponses 24 h/24, contre-offres par paliers.</dd>
+          <dt>Messagerie rangée</dt><dd>Tous tes comptes au même endroit, triés : questions, ventes, litiges, retours.</dd>
+          <dt>Acheteurs à risque</dt><dd>Pas de négociation avec ceux qui ont déjà annulé deux achats.</dd>
+          <dt>Relances</dt><dd>Un rappel quand une offre acceptée n'est pas payée.</dd>
+        </dl>
+      </div>
+      <div class="step">
+        <h3>Après la vente</h3>
+        <p>Pendant que tu emballes</p>
+        <dl>
+          <dt>Bordereau automatique</dt><dd>Commandé dès la vente, avec ton SKU, en A4 ou thermique.</dd>
+          <dt>Remerciement et avis</dt><dd>Message à l'acheteur, rappel point relais, demande d'avis.</dd>
+          <dt>Colis du matin</dt><dd>À 8 h, la liste de ce qu'il faut déposer.</dd>
+          <dt>Stock par lots et bénéfice</dt><dd>« 30 jeans pour 150 € » : chaque vente remplit sa ligne, la marge se calcule seule.</dd>
+          <dt>Annulations et retours</dt><dd>Article remis en vente, colis suivi jusqu'au point relais.</dd>
+        </dl>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="securite"><div class="wrap">
-  <h2>Ton compte Vinted d'abord</h2>
-  <p class="sub">Nova est conçu pour rester discret et ne jamais forcer.</p>
-  <div class="sec4">
-    <div class="card"><div class="ico">🔑</div><h3>Jamais ton mot de passe</h3><p>Tu te connectes toi-même sur vinted.fr. Nova utilise ta session, comme toi.</p></div>
-    <div class="card"><div class="ico">🐢</div><h3>Rythme limité</h3><p>Pauses entre chaque action et nombre d'actions plafonné, même quand tout tourne en même temps.</p></div>
-    <div class="card"><div class="ico">🛡️</div><h3>Pause automatique</h3><p>Si Vinted demande une vérification, tout s'arrête et tu es prévenu. Nova reprend seul une fois la vérification passée.</p></div>
-    <div class="card"><div class="ico">🎛️</div><h3>Tu gardes la main</h3><p>Chaque automatisme se règle ou se coupe à tout moment, et le journal montre tout ce que Nova a fait.</p></div>
+<!-- CALCULATEUR -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="calc">
+      <div>
+        <h2>Combien d'heures tu récupères ?</h2>
+        <label for="nArt">Articles mis en vente par semaine : <output id="oArt" for="nArt">20</output></label>
+        <input type="range" id="nArt" min="5" max="150" step="5" value="20">
+        <label for="nSale">Ventes par semaine : <output id="oSale" for="nSale">8</output></label>
+        <input type="range" id="nSale" min="1" max="80" step="1" value="8">
+        <p class="note">Estimation, pas une promesse : 6 min pour écrire une annonce à la main contre 1 min avec Nova, 1 min de republication par article chaque semaine, 15 min de messages et 3 min d'après-vente par article vendu.</p>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big"><span id="hours">10</span><small>h par mois</small></div>
+        <p id="hoursTxt">C'est le temps que Nova te rend, à peu près une soirée par semaine.</p>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="prix"><div class="wrap">
-  <h2>Prix</h2>
-  <p class="sub">Simple : Nova est gratuit pendant la bêta.</p>
-  <div class="price">
-    <div class="card hl"><h3>Bêta gratuite</h3><div class="amount">0 €</div><p>Toutes les fonctions, sans carte bancaire.</p>
-      <ul><li>Annonces, réponses, négociation, stock par lots</li><li>Appli téléphone et notifications</li><li>Plusieurs comptes Vinted</li><li>Mises à jour automatiques via le Chrome Web Store</li></ul>
-      <div class="cost"><span>L'IA (ta clé Claude) :</span><b>≈ 0,1 centime</b><span>par annonce, avec un plafond par jour que tu choisis.</span></div></div>
-    <div class="card"><h3>Membres de la bêta</h3><p>Tu nous aides à construire Nova avec tes retours. Quand une offre payante arrivera, les comptes créés pendant la bêta garderont un avantage.</p>
-      <ul><li>Un bouton « Signaler un problème » dans l'appli</li><li>Les nouveautés en premier</li></ul></div>
+<!-- SÉCURITÉ -->
+<section id="securite" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ton compte Vinted passe d'abord</h2>
+    <p class="lead">Nova est réglé pour rester discret. Il ne force jamais et préfère attendre plutôt que d'insister.</p>
+    <div class="safe">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        <h3>Jamais ton mot de passe</h3><p>Tu te connectes toi-même sur vinted.fr. Nova utilise ta session, dans ton navigateur.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Un rythme humain</h3><p>Plusieurs secondes entre deux actions, un plafond par minute et par jour, même quand tout tourne en même temps.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <h3>Pause automatique</h3><p>Si Vinted demande une vérification, tout s'arrête et tu es prévenu. Nova reprend une fois la vérification passée.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+        <h3>Tout est noté</h3><p>Le journal montre chaque action de Nova. Chaque automatisme se règle ou se coupe à tout moment.</p>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="faq"><div class="wrap">
-  <h2>Questions fréquentes</h2>
-  <details><summary>C'est vraiment gratuit ?</summary><p>Oui, pendant la bêta, sans carte bancaire. Seule l'IA se paie à l'usage, directement chez Anthropic (l'entreprise qui fait Claude), avec ta clé : en général moins d'1 € par mois, et tu fixes un plafond par jour.</p></details>
-  <details><summary>C'est quoi la clé Claude, et c'est compliqué ?</summary><p>C'est ce qui permet à Nova d'utiliser l'IA. Tu la crées une fois sur le site d'Anthropic et tu la colles dans Nova : le guide montre chaque écran. Nova affiche ce que tu as dépensé, au centime près.</p></details>
-  <details><summary>Est-ce que Nova voit mon mot de passe Vinted ?</summary><p>Non. Tu te connectes toi-même sur vinted.fr ; Nova utilise ta session dans ton navigateur et ne voit jamais ton mot de passe.</p></details>
-  <details><summary>Mon compte Vinted risque-t-il quelque chose ?</summary><p>Nova limite son rythme, ne contourne aucune protection de Vinted et se met en pause dès que Vinted demande une vérification. L'automatisation reste ta responsabilité : chaque automatisme se règle ou se coupe à tout moment. Voir les <a href="conditions.html">conditions d'utilisation</a>.</p></details>
-  <details><summary>Faut-il laisser le PC allumé ?</summary><p>Pour les automatismes (réponses, favoris, publications), oui, avec Chrome ou Brave ouvert. L'appli téléphone te prévient et te laisse valider à distance.</p></details>
-  <details><summary>Ça marche sur Safari, Firefox ou seulement sur téléphone ?</summary><p>L'extension marche sur Chrome et Brave (ordinateur). L'appli téléphone marche partout, en complément de l'extension.</p></details>
-  <details><summary>Où sont mes données ?</summary><p>Tes annonces et messages restent dans ton navigateur. Tes réglages, ton stock et tes sauvegardes sont gardés dans ton compte Nova. Rien n'est revendu. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
-</div></section>
+<!-- PRIX -->
+<section id="prix" style="padding-top:0">
+  <div class="wrap">
+    <h2>Un seul prix pendant la bêta : zéro</h2>
+    <p class="lead">Toutes les fonctions, IA comprise, pour tout le monde. Pas d'offre « premium » qui garde le meilleur pour elle.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Bêta</h3>
+        <div class="amount">0 €<small>par mois</small></div>
+        <p>Sans carte bancaire, sans limite d'essai.</p>
+        <ul>
+          <li>Annonces IA depuis les photos</li>
+          <li>Agent IA et négociation</li>
+          <li>Mode téléphone et appli</li>
+          <li>Messages aux favoris</li>
+          <li>Republication et publication planifiée</li>
+          <li>Stock par lots et bénéfice réel</li>
+          <li>Bordereaux et après-vente</li>
+          <li>Plusieurs comptes Vinted</li>
+        </ul>
+        <a class="btn btn-main storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">Ajouter Nova à Chrome</a>
+      </div>
+      <div class="aside-price">
+        <div><h3>Et l'IA, combien ça coûte ?</h3><p>Nova utilise Claude avec ta propre clé. Tu paies l'IA à l'usage, directement chez Anthropic : en général moins d'1 € par mois, et tu fixes un plafond par jour. Nova affiche ce que tu as dépensé, au centime près.</p></div>
+        <div><h3>Membre de la bêta</h3><p>Tes retours construisent Nova. Si une offre payante arrive un jour, les comptes créés pendant la bêta garderont un avantage.</p></div>
+        <div><h3>Mises à jour automatiques</h3><p>Nova se met à jour tout seul par le Chrome Web Store, plusieurs fois par mois.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="final"><div class="wrap">
-  <h2>Prêt à gagner tes soirées ?</h2>
-  <p>Installe Nova en deux minutes. Gratuit, sans carte bancaire.</p>
-  <div class="ctas"><a class="btn primary storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">⬇️ Ajouter à Chrome</a></div>
-  <p class="small">Tu utilises déjà Nova ? <a class="reviewLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj/reviews" target="_blank" rel="noopener">Laisse un avis ⭐</a>, ça aide énormément.</p>
-</div></section>
+<!-- QUESTIONS -->
+<section id="questions" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>C'est vraiment gratuit ?</summary><p>Oui, pendant la bêta, sans carte bancaire. Seule l'IA se paie à l'usage, chez Anthropic (l'entreprise qui fait Claude), avec ta clé : en général moins d'1 € par mois, avec un plafond par jour que tu choisis.</p></details>
+      <details><summary>C'est quoi la clé Claude, et c'est compliqué ?</summary><p>C'est ce qui permet à Nova d'utiliser l'IA. Tu la crées une fois sur le site d'Anthropic et tu la colles dans Nova. Le <a href="aide.html#cle-ia">guide</a> montre chaque écran.</p></details>
+      <details><summary>Est-ce que Nova voit mon mot de passe Vinted ?</summary><p>Non. Tu te connectes toi-même sur vinted.fr ; Nova utilise ta session dans ton navigateur et ne voit jamais ton mot de passe.</p></details>
+      <details><summary>Mon compte Vinted risque-t-il quelque chose ?</summary><p>Nova limite son rythme, ne contourne aucune protection de Vinted et se met en pause dès que Vinted demande une vérification. L'automatisation reste ta responsabilité : chaque automatisme se règle ou se coupe à tout moment. Voir les <a href="conditions.html">conditions d'utilisation</a>.</p></details>
+      <details><summary>Faut-il laisser l'ordinateur allumé ?</summary><p>Pour les automatismes (réponses, favoris, publications), oui, avec Chrome ou Brave ouvert. Sans ordinateur, le mode téléphone te permet quand même de créer des annonces, republier et écrire aux favoris.</p></details>
+      <details><summary>Ça marche sur iPhone et Android ?</summary><p>Oui. Le mode téléphone marche dans Safari sur iPhone et dans Chrome ou Brave sur Android, directement sur vinted.fr (le <a href="telephone.html">guide d'installation</a> prend une minute). L'extension, elle, s'installe sur ordinateur (Chrome ou Brave).</p></details>
+      <details><summary>Je vends autre chose que des vêtements, ça marche ?</summary><p>Oui. L'IA reconnaît aussi les sneakers, les accessoires, les cartes à collectionner, les mangas et livres, les jeux vidéo et les objets de déco.</p></details>
+      <details><summary>Où sont mes données ?</summary><p>Tes annonces et tes messages restent dans ton navigateur. Tes réglages, ton stock et tes sauvegardes sont gardés dans ton compte Nova. Rien n'est revendu. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FIN -->
+<section class="final" style="padding-top:0">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2>Ce soir, laisse Nova répondre.</h2>
+        <p>Deux minutes pour l'installer, gratuit, sans carte bancaire.</p>
+        <div class="qr"><div data-qr="https://novaresell.github.io/nova-resell/"></div><p>Sur ton téléphone, scanne ce code pour ouvrir l'appli Nova, ou <a href="./">ouvre-la ici</a>.</p></div>
+      </div>
+      <a class="btn storeLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj" target="_blank" rel="noopener">Ajouter Nova à Chrome</a>
+    </div>
+    <p style="margin-top:24px;color:var(--brume);font-size:15px">Tu utilises déjà Nova ? <a class="reviewLink" href="https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj/reviews" target="_blank" rel="noopener">Laisse un avis sur le Chrome Web Store</a>, ça aide énormément.</p>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">
-  <span>© 2026 Nova Resell · outil indépendant, sans lien avec Vinted</span>
-  <a href="aide.html">Aide</a><a href="conditions.html">Conditions d'utilisation</a><a href="vente.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nova Resell, outil indépendant sans lien avec Vinted</span>
+    <nav aria-label="Liens utiles"><a href="aide.html">Guide</a><a href="conditions.html">Conditions d'utilisation</a><a href="vente.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a></nav>
+  </div>
+</footer>
+
 <script>
 // lien du Chrome Web Store donné par la config à distance
 fetch('nova-config.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((c) => { if (c.storeUrl) { document.querySelectorAll('.storeLink').forEach((a) => { a.href = c.storeUrl; }); document.querySelectorAll('.reviewLink').forEach((a) => { a.href = c.storeUrl.replace(/\/?$/, '/reviews'); }); } }).catch(() => {});
@@ -248,6 +562,61 @@ fetch('nova-config.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.j
 (function () {
   function draw(el, url) { try { var q = qrcode(0, 'M'); q.addData(url); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); el.querySelector('svg').setAttribute('aria-label', 'QR code : ' + url); } catch (e) { el.textContent = url; } }
   document.querySelectorAll('[data-qr]').forEach(function (el) { draw(el, el.getAttribute('data-qr')); });
+})();
+
+// L'étiquette : la photo est lue, l'annonce s'écrit, l'article est vendu. Une seule fois, puis « Revoir ».
+(function () {
+  var stage = document.getElementById('demo');
+  if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var title = document.getElementById('dTitle'), full = title.textContent;
+  var photo = stage.querySelector('.photo'), chips = stage.querySelectorAll('.chip');
+  var price = stage.querySelector('.price'), sku = stage.querySelector('.sku'), stamp = stage.querySelector('.stamp');
+  var steps = stage.querySelectorAll('#dStatus li'), replay = document.getElementById('replay');
+  var timers = [];
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    stage.classList.add('anim'); replay.hidden = true;
+    [].forEach.call(stage.querySelectorAll('.on'), function (e) { e.classList.remove('on'); });
+    [].forEach.call(steps, function (s) { s.classList.remove('done'); });
+    title.innerHTML = '<span class="caret"></span>';
+    at(300, function () { steps[0].classList.add('done'); photo.classList.add('scanning'); });
+    at(2700, function () {
+      photo.classList.remove('scanning');
+      var i = 0, iv = setInterval(function () {
+        i++; title.innerHTML = full.slice(0, i).replace(/</g, '&lt;') + '<span class="caret"></span>';
+        if (i >= full.length) { clearInterval(iv); }
+      }, 32);
+      timers.push(iv);
+    });
+    var t = 2700 + full.length * 32 + 200;
+    [].forEach.call(chips, function (c, k) { at(t + k * 160, function () { c.classList.add('on'); }); });
+    t += chips.length * 160 + 300;
+    at(t, function () { price.classList.add('on'); sku.classList.add('on'); steps[1].classList.add('done'); title.innerHTML = full; });
+    at(t + 1200, function () { steps[2].classList.add('done'); });
+    at(t + 2600, function () { stamp.classList.add('on'); steps[3].classList.add('done'); });
+    at(t + 3200, function () { replay.hidden = false; });
+  }
+  replay.addEventListener('click', run);
+  run();
+})();
+
+// Calculateur d'heures gagnées (hypothèses écrites sous les curseurs)
+(function () {
+  var a = document.getElementById('nArt'), s = document.getElementById('nSale');
+  function upd() {
+    var art = +a.value, sale = Math.min(+s.value, art);
+    document.getElementById('oArt').textContent = art;
+    document.getElementById('oSale').textContent = sale;
+    var minWeek = art * 5 + art * 1 + sale * (15 + 3);
+    var h = Math.round(minWeek * 52 / 12 / 60);
+    document.getElementById('hours').textContent = h;
+    var eve = Math.round(minWeek / 60 / 3 * 10) / 10;
+    document.getElementById('hoursTxt').textContent = h < 4
+      ? "C'est le temps que Nova te rend chaque mois."
+      : "C'est le temps que Nova te rend chaque mois, soit environ " + (eve < 1.5 ? 'une soirée' : String(Math.round(eve)).replace('.', ',') + ' soirées') + ' de 3 h par semaine.';
+  }
+  a.addEventListener('input', upd); s.addEventListener('input', upd); upd();
 })();
 </script>
 </body>
