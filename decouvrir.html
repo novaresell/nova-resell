@@ -232,6 +232,9 @@ footer { border-top: 1px solid var(--trait); padding-block: 32px 48px; color: va
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
 footer a { color: var(--brume); }
+.eyebrow { font: 700 14px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--kraft); margin-bottom: 14px; }
+.guides { margin-top: 28px; color: var(--brume); }
+.guides a { margin-right: 18px; white-space: nowrap; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nova Resell","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Brave, iOS, Android","inLanguage":"fr","description":"Extension gratuite pour automatiser Vinted : annonces écrites par l'IA à partir des photos, republication, réponses et négociation automatiques, bordereaux, stock par lots, mode téléphone.","url":"https://novaresell.github.io/","image":"https://novaresell.github.io/nova-resell/img/promo-poster.jpg","downloadUrl":"https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
@@ -239,6 +242,9 @@ footer a { color: var(--brume); }
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Nova Resell","alternateName":["NovaResell","Nova Resell Vinted"],"url":"https://novaresell.github.io/"},
  {"@context":"https://schema.org","@type":"Organization","name":"Nova Resell","url":"https://novaresell.github.io/","logo":"https://novaresell.github.io/nova-resell/icon-512.png","sameAs":["https://chromewebstore.google.com/detail/ahnbljlkhdpenpchhamlgppappcknbcj"]}]
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Nova Resell, c'est un bot Vinted ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, c'est un assistant qui automatise Vinted pour toi : il écrit les annonces, republie, répond, négocie et s'occupe de l'après-vente. Mais il travaille dans ton navigateur, avec ta session, à un rythme humain, et chaque automatisme se coupe d'un clic."}}, {"@type": "Question", "name": "C'est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pendant la bêta, sans carte bancaire. Seule l'IA se paie à l'usage, chez Anthropic (l'entreprise qui fait Claude), avec ta clé : en général moins d'1 € par mois, avec un plafond par jour que tu choisis."}}, {"@type": "Question", "name": "C'est quoi la clé Claude, et c'est compliqué ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est ce qui permet à Nova d'utiliser l'IA. Tu la crées une fois sur le site d'Anthropic et tu la colles dans Nova. Le guide montre chaque écran."}}, {"@type": "Question", "name": "Est-ce que Nova voit mon mot de passe Vinted ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tu te connectes toi-même sur vinted.fr ; Nova utilise ta session dans ton navigateur et ne voit jamais ton mot de passe."}}, {"@type": "Question", "name": "Mon compte Vinted risque-t-il quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Nova limite son rythme, ne contourne aucune protection de Vinted et se met en pause dès que Vinted demande une vérification. L'automatisation reste ta responsabilité : chaque automatisme se règle ou se coupe à tout moment. Voir les conditions d'utilisation."}}, {"@type": "Question", "name": "Faut-il laisser l'ordinateur allumé ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour les automatismes (réponses, favoris, publications), oui, avec Chrome ou Brave ouvert. Sans ordinateur, le mode téléphone te permet quand même de créer des annonces, republier et écrire aux favoris."}}, {"@type": "Question", "name": "Ça marche sur iPhone et Android ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le mode téléphone marche dans Safari sur iPhone et dans Chrome ou Brave sur Android, directement sur vinted.fr (le guide d'installation prend une minute). L'extension, elle, s'installe sur ordinateur (Chrome ou Brave)."}}, {"@type": "Question", "name": "Je vends autre chose que des vêtements, ça marche ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. L'IA reconnaît aussi les sneakers, les accessoires, les cartes à collectionner, les mangas et livres, les jeux vidéo et les objets de déco."}}, {"@type": "Question", "name": "Où sont mes données ?", "acceptedAnswer": {"@type": "Answer", "text": "Tes annonces et tes messages restent dans ton navigateur. Tes réglages, ton stock et tes sauvegardes sont gardés dans ton compte Nova. Rien n'est revendu. Voir la politique de confidentialité."}}]}
 </script>
 </head>
 <body>
@@ -264,6 +270,7 @@ footer a { color: var(--brume); }
 <section class="hero">
   <div class="wrap">
     <div>
+      <p class="eyebrow">Bot Vinted gratuit avec IA · extension Chrome et Brave</p>
       <h1>Tu prends la photo. <span>Nova vend le reste.</span></h1>
       <p class="lead">Nova Resell écrit ton annonce Vinted à partir de tes photos, la publie à la bonne heure, répond aux acheteurs, négocie et prépare le bordereau. Il te reste à emballer.</p>
       <div class="cta-row">
@@ -537,6 +544,7 @@ footer a { color: var(--brume); }
       <details><summary>Je vends autre chose que des vêtements, ça marche ?</summary><p>Oui. L'IA reconnaît aussi les sneakers, les accessoires, les cartes à collectionner, les mangas et livres, les jeux vidéo et les objets de déco.</p></details>
       <details><summary>Où sont mes données ?</summary><p>Tes annonces et tes messages restent dans ton navigateur. Tes réglages, ton stock et tes sauvegardes sont gardés dans ton compte Nova. Rien n'est revendu. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
     </div>
+    <p class="guides">Pour aller plus loin : <a href="/bot-vinted/">Bot Vinted : le guide</a> <a href="/republier-vinted-automatiquement/">Republier automatiquement</a> <a href="/annonce-vinted-ia/">Annonce Vinted avec l'IA</a></p>
   </div>
 </section>
 
@@ -559,7 +567,7 @@ footer a { color: var(--brume); }
 <footer>
   <div class="wrap">
     <span>© 2026 Nova Resell, outil indépendant sans lien avec Vinted</span>
-    <nav aria-label="Liens utiles"><a href="aide.html">Guide</a><a href="conditions.html">Conditions d'utilisation</a><a href="vente.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a></nav>
+    <nav aria-label="Liens utiles"><a href="aide.html">Guide</a><a href="/bot-vinted/">Bot Vinted : le guide</a><a href="/republier-vinted-automatiquement/">Republier automatiquement</a><a href="/annonce-vinted-ia/">Annonce Vinted avec l'IA</a><a href="conditions.html">Conditions d'utilisation</a><a href="vente.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a></nav>
   </div>
 </footer>
 
