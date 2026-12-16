@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Politique de confidentialité de Nova Resell : données collectées, usage, partage, conservation, suppression, contact.">
 <title>Confidentialité · Nova Resell</title>
-<link rel="canonical" href="https://novaresell.github.io/nova-resell/confidentialite.html">
+<link rel="canonical" href="https://novaresell.github.io/confidentialite/">
 <style>
 :root { --bg:#F4F6FB; --card:#fff; --text:#0E1530; --muted:#5A6685; --line:#E2E7F1; --accent:#4F46E5; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#070B18; --card:#0E152A; --text:#E9EEFB; --muted:#94A0BE; --line:#1D2847; --accent:#38BDF8; color-scheme: dark; } }
@@ -15,63 +16,89 @@ h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -.4px; } h2 { font-size: 
 .muted { color: var(--muted); } a { color: var(--accent); } ul { padding-left: 20px; } li { margin: 4px 0; }
 table { width:100%; border-collapse: collapse; font-size: 14px; } td, th { border-bottom:1px solid var(--line); padding: 8px 6px; text-align:left; vertical-align: top; }
 .wrap { overflow-x:auto; }
+.box { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:12px 0; }
+th { font-size:13px; color:var(--muted); }
 </style>
 </head>
 <body><main><div class="card">
 <h1>Politique de confidentialité</h1>
-<p class="muted">Nova Resell — extension Chrome/Brave et application mobile · dernière mise à jour : 18 novembre 2026</p>
+<p class="muted">Nova Resell : extension Chrome / Brave, application téléphone et mode téléphone · en vigueur le 16 décembre 2026</p>
 
-<p>Nova Resell aide les vendeurs à gérer leurs ventes sur Vinted (création d'annonces, réponses, négociation, bordereaux, statistiques). Cette page explique quelles données Nova utilise, où elles sont gardées et comment les supprimer. Nova Resell n'est pas affilié à Vinted.</p>
+<p>Nova Resell (« Nova ») aide les vendeurs Vinted à gérer leur boutique : annonces rédigées par IA, republication, réponses et offres aux acheteurs, bordereaux, stock et comptabilité. Cette page dit <b>quelles données Nova collecte, pourquoi, où elles sont gardées, avec qui elles sont partagées, combien de temps, et comment les supprimer</b>. Nova est un outil indépendant, sans lien avec Vinted.</p>
 
-<h2>1. Le principe</h2>
+<h2>1. Qui est responsable</h2>
+<p>Responsable du traitement : Nova Resell, projet indépendant édité par un particulier en France. Contact pour toute question ou demande sur tes données : <a href="mailto:contact.novaresell@gmail.com">contact.novaresell@gmail.com</a> (ou le bouton « Suggestions » dans l'extension). Réponse sous 30 jours au plus.</p>
+
+<h2>2. L'essentiel</h2>
 <ul>
-<li>La plupart des données restent <b>dans ton navigateur</b>, sur ton ordinateur.</li>
-<li>Nova ne vend aucune donnée, n'affiche aucune publicité et n'utilise aucun traceur publicitaire.</li>
-<li>Nova n'agit sur Vinted qu'avec <b>ta propre session</b> (tu te connectes toi-même sur vinted.fr) ; il ne voit jamais ton mot de passe Vinted.</li>
+<li>Nova ne fonctionne que sur <b>vinted.fr</b>. Il ne lit pas ton historique de navigation ni les autres sites.</li>
+<li>Nova <b>ne vend aucune donnée</b>, n'affiche aucune publicité, n'utilise aucun traceur publicitaire ni outil d'analyse d'audience.</li>
+<li>Nova agit sur Vinted avec <b>ta propre session</b> (tu te connectes toi-même sur vinted.fr). Il ne voit jamais ton mot de passe Vinted.</li>
+<li>La plupart des données restent <b>dans ton navigateur</b>. Une partie est copiée dans <b>ton compte Nova</b> (espace privé, accessible seulement avec ta connexion) pour la sauvegarde, la synchronisation entre ordinateurs et l'appli téléphone.</li>
+<li>Avant toute collecte, l'extension affiche un écran « Tes données » qui résume cette page et te demande ton accord. Sans accord, rien n'est envoyé au compte Nova.</li>
 </ul>
 
-<h2>2. Données traitées</h2>
+<h2>3. Données collectées, usage et stockage</h2>
 <div class="wrap"><table>
-<tr><th>Donnée</th><th>Pourquoi</th><th>Où</th></tr>
-<tr><td>Tes annonces, brouillons, ventes, messages et favoris Vinted (dont les pseudos des acheteurs)</td><td>Afficher et automatiser ta gestion (réponses, relances, bordereaux, statistiques)</td><td>Lus sur vinted.fr, gardés dans ton navigateur</td></tr>
-<tr><td>Session Vinted (cookies) de chaque compte que tu enregistres</td><td>Passer d'un de tes comptes Vinted à l'autre</td><td>Uniquement dans ton navigateur, jamais envoyée à Nova</td></tr>
-<tr><td>Réglages, réponses types, modèles d'annonces, stock (achats, prix d'achat), mémoire de l'IA</td><td>Fonctionnement et sauvegarde de tes réglages</td><td>Navigateur + sauvegarde dans ton compte Nova</td></tr>
-<tr><td>Adresse e-mail et mot de passe du compte Nova</td><td>Connexion et accès au service</td><td>Compte Nova (Supabase) ; le mot de passe est chiffré par le service d'authentification</td></tr>
-<tr><td>Photos d'articles envoyées depuis l'appli téléphone, bordereaux PDF pour le téléphone</td><td>Transférer les photos vers le PC, imprimer depuis le téléphone</td><td>Espace privé de ton compte Nova</td></tr>
-<tr><td>Photos et textes envoyés à l'IA</td><td>Rédiger les annonces et les réponses</td><td>Envoyés à Anthropic (Claude) avec <b>ta propre clé API</b>, qui reste sur ton PC</td></tr>
-<tr><td>Identifiant aléatoire de l'appareil, empreinte de carte fournie par Stripe (jamais le numéro)</td><td>Un seul essai gratuit par personne (anti multi-comptes)</td><td>Compte Nova</td></tr>
-<tr><td>Abonnement (formule, dates, identifiant client Stripe)</td><td>Gérer ton abonnement Nova Pro</td><td>Compte Nova + Stripe</td></tr>
-<tr><td>Suggestions et rapports que tu envoies toi-même (bouton « Envoyer », « Faire corriger »)</td><td>Répondre et corriger les bugs</td><td>Compte Nova (lisibles par l'administrateur uniquement)</td></tr>
-<tr><td>Données de fonctionnement : e-mail du compte Nova, version de Nova, navigateur, type d'installation (Chrome Web Store ou manuelle), date de première et de dernière utilisation</td><td>Savoir quelles versions sont utilisées, prévenir d'une mise à jour nécessaire, assistance</td><td>Compte Nova (une seule ligne par compte, remplacée à chaque synchronisation ; lisible par l'administrateur uniquement)</td></tr>
-<tr><td>Erreurs techniques détectées automatiquement (nom de l'action, message d'erreur, résultat du diagnostic), <b>anonymisées</b> : pas de pseudo Vinted, pas de texte de message d'acheteur, pas d'adresse ni de téléphone</td><td>Détecter et corriger les pannes rapidement (intérêt légitime)</td><td>Compte Nova (administrateur uniquement). <b>Désactivable à tout moment</b> : ⚙︎ → Compte → « Envoyer automatiquement les erreurs techniques »</td></tr>
-<tr><td>Abonnement aux notifications du téléphone</td><td>Te prévenir (vente, offre, colis…)</td><td>Services de notification Apple, Google, Mozilla ou Microsoft selon ton appareil</td></tr>
+<tr><th>Donnée</th><th>Pourquoi</th><th>Où elle est gardée</th></tr>
+<tr><td><b>Contenu de ton compte Vinted</b> : tes annonces (titres, descriptions, prix, photos), brouillons, ventes et commandes, messages et offres, favoris, statistiques, avec le pseudo des acheteurs et, pour les bordereaux, le nom et le point de livraison de l'acheteur</td><td>Afficher ta boutique, répondre, relancer, republier, préparer les bordereaux, calculer tes stats</td><td>Lu sur vinted.fr et gardé dans ton navigateur. Copie dans ton compte Nova : résumé des ventes, brouillons, favoris et stats pour l'appli téléphone, bordereaux PDF à imprimer depuis le téléphone, sauvegarde automatique de tes annonces (texte + photos) pour pouvoir les remettre en ligne</td></tr>
+<tr><td><b>Cookies de session Vinted</b> de chaque compte Vinted que tu enregistres</td><td>Passer d'un de tes comptes Vinted à l'autre</td><td>Uniquement dans ton navigateur, jamais envoyés à Nova ni à personne</td></tr>
+<tr><td><b>Compte Nova</b> : adresse e-mail et mot de passe</td><td>Te connecter, relier ton PC et ton téléphone</td><td>Compte Nova (Supabase). Le mot de passe est chiffré par le service d'authentification, Nova ne peut pas le lire</td></tr>
+<tr><td><b>Clé API Claude</b> (Anthropic) que tu colles toi-même</td><td>Rédiger les annonces et les réponses avec l'IA</td><td>Dans ton navigateur, et une copie dans l'espace privé de ton compte Nova pour la retrouver sur ton autre PC ou ton téléphone. Supprimable à tout moment (⚙︎ → API Claude)</td></tr>
+<tr><td><b>Réglages et contenus de travail</b> : réponses types, modèles d'annonces, mémoire de l'IA, règles, tableau de stock (achats, prix, SKU), numéros de facture</td><td>Faire fonctionner Nova, sauvegarder, synchroniser tes PC</td><td>Navigateur + sauvegarde dans ton compte Nova</td></tr>
+<tr><td><b>Photos et demandes envoyées depuis le téléphone</b> (photos d'articles, « publier », « republier »…)</td><td>Transférer le travail du téléphone vers le PC</td><td>Compte Nova, effacées une fois traitées ou avec ton compte</td></tr>
+<tr><td><b>Données de fonctionnement</b> : e-mail du compte Nova, version de Nova, navigateur, type d'installation, identifiant aléatoire de l'appareil, pseudo Vinted connecté, dates de première et dernière utilisation</td><td>Savoir quelles versions sont utilisées, prévenir d'une mise à jour, assistance</td><td>Compte Nova, une seule ligne par compte remplacée à chaque synchronisation</td></tr>
+<tr><td><b>Erreurs techniques</b> (nom de l'action, message d'erreur, nombre de demandes à Vinted), anonymisées : pas de pseudo d'acheteur, pas de texte de message, pas d'adresse</td><td>Repérer et corriger les pannes</td><td>Compte Nova. Désactivable : ⚙︎ → Compte → « Envoyer automatiquement les erreurs techniques »</td></tr>
+<tr><td><b>Suggestions et rapports</b> que tu envoies toi-même</td><td>Te répondre, corriger les bugs</td><td>Compte Nova</td></tr>
+<tr><td><b>Abonnement</b> (formule, dates, identifiant client Stripe ; jamais ton numéro de carte)</td><td>Gérer ton accès Nova Pro</td><td>Compte Nova + Stripe</td></tr>
+<tr><td><b>Notifications</b> : abonnement push de ton téléphone, et lien Discord si tu en ajoutes un</td><td>Te prévenir d'une vente, d'une offre, d'un colis</td><td>Compte Nova (espace privé)</td></tr>
 </table></div>
+<p>Nova ne collecte pas : ton historique de navigation, ta position (pas de géolocalisation), tes données de santé, tes données bancaires, le contenu d'autres sites.</p>
 
-<h2>3. Ce que Nova ne fait pas</h2>
+<h2>4. Avec qui les données sont partagées</h2>
+<p>Seulement avec les services techniques nécessaires, et seulement ce dont ils ont besoin :</p>
 <ul>
-<li>Pas de collecte de ton historique de navigation : Nova ne fonctionne que sur vinted.fr.</li>
-<li>Pas de revente ni de partage de données à des fins commerciales.</li>
-<li>Ta clé API Claude et tes sessions Vinted ne sont jamais envoyées à Nova.</li>
+<li><b>Vinted</b> : Nova lit et modifie ton propre compte sur vinted.fr, à ta place, comme tu le ferais à la main.</li>
+<li><b>Anthropic (Claude)</b> : quand tu utilises l'IA, les photos et textes de l'annonce, ou le message de l'acheteur et l'historique de la conversation, sont envoyés à Anthropic avec <b>ta</b> clé API pour obtenir la réponse. Voir la politique d'Anthropic.</li>
+<li><b>Supabase</b> (hébergeur du compte Nova) : compte, sauvegardes, synchronisation.</li>
+<li><b>Brevo</b> : envoi des e-mails du compte (code de confirmation, mot de passe oublié, un rappel si l'installation n'est pas terminée).</li>
+<li><b>Stripe</b> : paiement de l'abonnement, si tu t'abonnes.</li>
+<li><b>Services de notification</b> d'Apple, Google, Mozilla ou Microsoft selon ton appareil, et <b>Discord</b> seulement si tu y relies Nova.</li>
+<li><b>OpenStreetMap / Esri</b> : affichage de la carte des points relais ; l'adresse du point relais est envoyée à OpenStreetMap (Nominatim) pour le placer sur la carte.</li>
+<li><b>GitHub Pages</b> : hébergement du site, de l'appli téléphone et des mises à jour.</li>
+</ul>
+<p>Aucune donnée n'est vendue, louée ou partagée à des fins publicitaires ou commerciales. Elle peut seulement être communiquée si la loi l'exige.</p>
+
+<h2>5. Utilisation limitée (Chrome Web Store)</h2>
+<div class="box">L'utilisation des données reçues par Nova Resell respecte le <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" rel="noopener">Règlement du Chrome Web Store relatif aux données utilisateur</a>, y compris les exigences d'<b>utilisation limitée</b> :
+<ul>
+<li>les données servent uniquement à fournir et améliorer la fonction unique de Nova, gérer ta boutique Vinted, et seulement pour les fonctions visibles décrites ici ;</li>
+<li>elles ne sont transférées à des tiers que pour cette fonction (services listés au point 4), pour se conformer à la loi, ou dans le cadre d'une fusion ou acquisition avec ton accord ;</li>
+<li>elles ne sont jamais utilisées ni transférées pour de la publicité, ni pour évaluer une solvabilité ou accorder un prêt ;</li>
+<li>personne ne lit tes données, sauf avec ton accord explicite (par exemple un rapport que tu envoies), pour la sécurité, ou si la loi l'exige. Les données de fonctionnement et erreurs anonymisées sont consultées uniquement pour corriger les pannes.</li>
+</ul></div>
+
+<h2>6. Sécurité</h2>
+<p>Toutes les communications utilisent le chiffrement HTTPS. Ton espace dans le compte Nova n'est accessible qu'avec ta connexion (règles d'accès par utilisateur). Les clés secrètes des services (e-mails…) sont gardées côté serveur, jamais dans l'extension.</p>
+
+<h2>7. Durée de conservation</h2>
+<ul>
+<li>Données du navigateur : tant que l'extension est installée. La désinstaller les efface.</li>
+<li>Données du compte Nova (sauvegardes, stock, clé, état pour le téléphone) : tant que le compte existe ; supprimées quand tu supprimes ton compte.</li>
+<li>Photos et demandes envoyées depuis le téléphone : effacées après traitement.</li>
+<li>Données de fonctionnement et erreurs : une seule ligne par compte, remplacée à chaque synchronisation, supprimée avec le compte.</li>
+<li>Suggestions et rapports : supprimés avec le compte, ou sur simple demande.</li>
 </ul>
 
-<h2>4. Durée de conservation</h2>
-<p>Les données de ton navigateur restent tant que l'extension est installée. Les données de ton compte Nova sont gardées tant que le compte existe, puis supprimées. Les suggestions et rapports d'erreur sont supprimés automatiquement au plus tard 12 mois après leur envoi.</p>
+<h2>8. Tes droits et la suppression</h2>
+<p>Tu peux à tout moment <b>exporter</b> ou <b>supprimer</b> tes données : dans l'extension, ⚙︎ → Compte → « Mes données (RGPD) » → « Exporter mes données » ou « Supprimer mon compte » (suppression définitive du compte et de ses données en ligne). Tu peux aussi retirer ton accord (⚙︎ → Compte → « Retirer mon accord » : plus rien n'est envoyé au compte Nova), couper l'envoi des erreurs techniques, ou désinstaller l'extension. Pour toute autre demande (accès, rectification, opposition, portabilité) : <a href="mailto:contact.novaresell@gmail.com">contact.novaresell@gmail.com</a>. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
 
-<h2>5. Tes droits</h2>
-<p>Tu peux consulter, exporter ou supprimer tes données à tout moment : dans l'extension, ⚙︎ → Compte (sauvegarde, suppression du compte), ou en désinstallant l'extension pour effacer les données du navigateur. Pour toute demande (accès, rectification, suppression, opposition), utilise le formulaire « Suggestions » de l'extension. Tu peux aussi saisir la CNIL (cnil.fr).</p>
+<h2>9. Enfants</h2>
+<p>Nova s'adresse aux vendeurs Vinted, donc aux personnes autorisées à utiliser Vinted (18 ans ou plus). Il ne collecte pas sciemment de données d'enfants.</p>
 
-<h2>6. Sous-traitants</h2>
-<ul>
-<li>Supabase (compte Nova et sauvegardes)</li>
-<li>Brevo (envoi des e-mails du compte : code de confirmation à l'inscription, mot de passe oublié)</li>
-<li>Stripe (paiement de l'abonnement)</li>
-<li>Anthropic (IA Claude, via ta propre clé API)</li>
-<li>GitHub Pages (hébergement de l'appli mobile et des mises à jour)</li>
-<li>Services de notifications push de ton appareil</li>
-</ul>
+<h2>10. Modifications</h2>
+<p>Si cette politique change de façon importante, la date en haut de page est mise à jour et l'extension te prévient dans ses notes de version.</p>
 
-<h2>7. Responsable</h2>
-<p>Responsable du traitement : Nova Resell, projet indépendant. Contact : formulaire « Suggestions » dans l'extension<span id="mail"> ou par e-mail : contact.novaresell@gmail.com</span>.</p>
-<p class="muted">Voir aussi les <a href="conditions.html">conditions d'utilisation</a> et les <a href="vente.html">conditions de vente</a>.</p>
+<p class="muted">Voir aussi les <a href="/nova-resell/conditions.html">conditions d'utilisation</a> et les <a href="/nova-resell/vente.html">conditions de vente</a>.</p>
 </div></main></body>
 </html>

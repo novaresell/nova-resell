@@ -92,9 +92,13 @@ for slug, meta in guides:
 '''
     (out / slug).mkdir(exist_ok=True); (out / slug / 'index.html').write_text(page, encoding='utf-8')
 
+# Politique de confidentialité à l'adresse courte /confidentialite/ (adresse donnée au Chrome Web Store)
+(out / 'confidentialite').mkdir(exist_ok=True)
+(out / 'confidentialite' / 'index.html').write_text((src / 'confidentialite.html').read_text(encoding='utf-8'), encoding='utf-8')
+
 # Sitemap complet (accueil + guides + pages utiles servies depuis /nova-resell/)
-urls = [(ROOT, '1.0')] + [(f'{ROOT}{s}/', '0.8') for s, _ in guides] + [(f'{ROOT}nova-resell/{p}', pr) for p, pr in
-        [('aide.html', '0.7'), ('telephone.html', '0.7'), ('conditions.html', '0.3'), ('vente.html', '0.3'), ('confidentialite.html', '0.3')]]
+urls = [(ROOT, '1.0')] + [(f'{ROOT}{s}/', '0.8') for s, _ in guides] + [(f'{ROOT}confidentialite/', '0.3')] + [(f'{ROOT}nova-resell/{p}', pr) for p, pr in
+        [('aide.html', '0.7'), ('telephone.html', '0.7'), ('conditions.html', '0.3'), ('vente.html', '0.3')]]
 (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n', encoding='utf-8')
 (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ROOT}sitemap.xml\n', encoding='utf-8')
