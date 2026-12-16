@@ -49,6 +49,7 @@
   const LSm = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const HALT = (why, min = 30) => { LSm.set("nova_m_halt", String(Date.now() + min * 6e4)); return new Error("NOVA_HALT " + why); };
   const dayKey = () => "nova_m_w_" + new Date().toDateString();
+  const MSGN = "https://api.vinted.fr/messaging/main"; // nouvelle messagerie Vinted (15/12/2026)
   async function V(path, { method = "GET", json, form, headers = {} } = {}, retried) {
     const haltUntil = Number(LSm.get("nova_m_halt") || 0);
     if (Date.now() < haltUntil) throw new Error(`NOVA_HALT Vinted a demandé une pause : reprise vers ${new Date(haltUntil).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`);
@@ -554,11 +555,25 @@ ${scored.map((l) => l.id + " = " + l.path).join("\n")}` }], 100);
       let nDone = 0;
       for (const [f, { it, m }] of [...sel]) {
         try {
-          const c = (await V("/conversations", { method: "POST", json: { initiator: "seller_enters_notification", item_id: f.itemId, opposite_user_id: f.userId } })).conversation;
-          if (!c?.id) throw new Error("conversation non créée");
-          const conv = c.messages ? c : (await V("/conversations/" + c.id)).conversation || {};
+          // 1.30.15 : nouvelle messagerie Vinted (15/12/2026) ; l'ancienne seulement si la nouvelle n'existe pas (404)
+          let c, conv, nouv = true;
+          try {
+            const r = await V(MSGN + "/inquiries", { method: "POST", json: { item_ids: [String(f.itemId)], receiver_id: String(f.userId) } });
+            c = { id: r.conversation_id, transaction: r.transaction_id ? { id: r.transaction_id } : null };
+            if (!c.id) throw new Error("conversation non créée");
+            const cv = await V(MSGN + "/conversations/" + c.id);
+            conv = { messages: (cv.messages || []).map((x) => x.data || {}) };
+            if (!c.transaction && cv.data?.transaction_id) c.transaction = { id: cv.data.transaction_id };
+          } catch (e) {
+            if (!/\[404\]/.test(e.message)) throw e;
+            nouv = false;
+            c = (await V("/conversations", { method: "POST", json: { initiator: "seller_enters_notification", item_id: f.itemId, opposite_user_id: f.userId } })).conversation;
+            if (!c?.id) throw new Error("conversation non créée");
+            conv = c.messages ? c : (await V("/conversations/" + c.id)).conversation || {};
+          }
           if ((conv.messages || []).some((x) => ["message", "offer_message"].includes(x.entity_type) && x.entity?.user_id === u.id)) { say(out, `⏭ @${f.pseudo} : déjà contacté`); sent.push(`${f.itemId}-${f.userId}`); sel.delete(f); continue; }
-          await V(`/conversations/${c.id}/replies`, { method: "POST", json: { reply: { body: m.body, photo_temp_uuids: [], is_personal_data_sharing_check_skipped: false } } });
+          if (nouv) await V(`${MSGN}/conversations/${c.id}/replies`, { method: "POST", json: { content: m.body, photo_temp_uuids: [], is_personal_data_sharing_check_skipped: false } });
+          else await V(`/conversations/${c.id}/replies`, { method: "POST", json: { reply: { body: m.body, photo_temp_uuids: [], is_personal_data_sharing_check_skipped: false } } });
           let off = false;
           if (m.offer && c.transaction?.id) { try { await V(`/transactions/${c.transaction.id}/offers`, { method: "POST", json: { offer: { price: Number(m.offer).toFixed(2), currency: "EUR" } } }); off = true; } catch {} }
           say(out, `✅ @${f.pseudo} : message${off ? " + offre " + eur(m.offer) : ""}`, "ok");
