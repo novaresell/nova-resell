@@ -15,7 +15,5 @@
     "🧹 Annonces en double supprimées automatiquement · erreurs regroupées dans le Journal",
     "⭐ Réponses aux avis proposées par l’IA (toujours à valider pour les avis négatifs)"
   ],
-  "setup": "https://novaresell.github.io/nova-resell/nova-resell-setup.exe",
-  "zip": "https://novaresell.github.io/nova-resell/nova-resell.zip",
   "name": "V1.24.0"
 }
