@@ -829,6 +829,8 @@ body{background:var(--bg)!important}
       if (!stockCache) loadStock().then(() => drawStock?.()).catch(() => {});
     }
   }
+  // 31/12/2026 : si le PC n'a pas pu lire Vinted (stateError « annonces : … »), on affiche « – » et pas un faux 0
+  const kNum = (st, k) => { const n = (st?.stats || st)?.[k]; const e = String(st?.stateError || ''); return (k === 'online' && /annonces\s*:/.test(e) || k === 'drafts' && /brouillons\s*:/.test(e)) && !n ? '–' : (n ?? '–'); };
   let pollT; function poll() { clearInterval(pollT); refresh(); pollT = setInterval(async () => { if (document.hidden) return; await refresh(); if (drip && staged.length && !busy && !offline() && inflight() < MAX_PC) sendStaged(true); if (!staged.length) drip = false; }, 6000); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && session) refresh(); });
   window.addEventListener('online', () => { if (state?.offlineAt) delete state.offlineAt; if (session) refresh(); });
@@ -1348,8 +1350,8 @@ Réponds UNIQUEMENT en JSON :
     $('#pcStatus').title = !s ? 'Ouvre Nova sur ton PC, connecté au même compte Nova (⚙︎ → Compte Nova)' : fresh ? (s.stateError || 'Ton PC répond') : 'Dernier signe du PC : ' + new Date(s.updatedAt).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · allume le PC, ouvre Chrome et Nova';
     const allK = s?.statsAll && store.get('nova_kpi_all') !== false; const K = allK ? s.statsAll : s?.stats;
     $('#kShip').textContent = K?.toShip ?? '–';
-    $('#kDrafts').textContent = K?.drafts ?? '–';
-    $('#kOnline').textContent = K?.online ?? '–';
+    $('#kDrafts').textContent = kNum({ stats: K, stateError: s?.stateError }, 'drafts');
+    $('#kOnline').textContent = kNum({ stats: K, stateError: s?.stateError }, 'online');
     $('#kMonth').textContent = K ? euro(K.month) : '–';
     document.querySelector('.kpis')?.classList.toggle('all', !!allK);
     const ex = (s?.accounts || []).filter((a) => a.expired); $('#acctExp').hidden = !ex.length; if (ex.length) $('#acctExp').querySelector('span').textContent = ex.map((a) => '@' + a.login).join(', ') + ' déconnecté : reconnecte-le depuis le PC (⚙︎ → Comptes Vinted).';
@@ -1604,7 +1606,7 @@ Réponds UNIQUEMENT en JSON :
     const sales = state.today ? state.today.sales : null;
     v.append(h('div', { className: 'nv-kp' },
       h('div', { className: 'nv-k' }, h('span', { textContent: 'Ce mois-ci' }), h('b', { textContent: euro(K.month || 0) }), st.monthProfit != null ? h('small', { className: 'ok', textContent: `+${euro(st.monthProfit)} de bénéfice` }) : null),
-      h('div', { className: 'nv-k' }, h('span', { textContent: 'Aujourd’hui' }), h('b', { textContent: sales != null ? `${sales} vente${sales > 1 ? 's' : ''}` : '–' }), h('small', { textContent: `${K.online ?? '–'} en ligne · ${K.drafts ?? '–'} brouillons` }))));
+      h('div', { className: 'nv-k' }, h('span', { textContent: 'Aujourd’hui' }), h('b', { textContent: sales != null ? `${sales} vente${sales > 1 ? 's' : ''}` : '–' }), h('small', { textContent: `${kNum({ stats: K, stateError: state.stateError }, 'online')} en ligne · ${kNum({ stats: K, stateError: state.stateError }, 'drafts')} brouillons` }))));
     const unread = (state.inbox || []).filter((x) => x.unread).length, q = (state.aiQueue || []).length + (state.questions || []).length;
     const rows = [
       [st.toShip || 0, 'Colis à déposer', st.late ? `${st.late} en retard · bordereaux sur le PC` : 'bordereaux prêts sur le PC', 'y', go('ventes')],
@@ -2378,7 +2380,7 @@ Réponds UNIQUEMENT en JSON :
         h('div', { style: 'height:10px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px' }, h('i', { style: `display:block;height:100%;width:${Math.round(p * 100)}%;background:var(--accent,#22d3ee)` })),
         h('div', { className: 'sub', textContent: val >= st.goal ? '🎉 Objectif atteint !' : `Encore ${euro(st.goal - val)}` }))); }
     v.append(titled('h2', 'tools', 'Outils'), gestChatCard(), excelCard(), stockCard());
-    if (state?.stats) v.append(h('div', { className: 'card' }, h('div', { className: 'sub', textContent: `${state.stats.online} annonces en ligne · ${state.stats.drafts} brouillons` }), state.updatedAt ? h('div', { className: 'sub', textContent: 'Mis à jour ' + ago(state.updatedAt) }) : null));
+    if (state?.stats) v.append(h('div', { className: 'card' }, h('div', { className: 'sub', textContent: `${kNum(state, 'online')} annonces en ligne · ${kNum(state, 'drafts')} brouillons` }), state.updatedAt ? h('div', { className: 'sub', textContent: 'Mis à jour ' + ago(state.updatedAt) }) : null));
   }
 
   let repostAll = false;
